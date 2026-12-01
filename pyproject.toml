@@ -1,0 +1,65 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "eval-skeleton"
+version = "0.1.0"
+description = "Template for evaluating LLMs with a rubric-based judge, plus two Streamlit apps."
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "pydantic>=2",
+    "httpx",
+    "numpy",
+    "pyyaml",
+    "python-dotenv",
+    "streamlit",
+]
+
+[dependency-groups]
+dev = [
+    "pytest",
+    "hypothesis",
+    "ruff",
+    "import-linter",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/eval_skeleton"]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "apps"]
+
+[tool.pytest.ini_options]
+testpaths = ["src", "apps"]
+
+[tool.importlinter]
+root_package = "eval_skeleton"
+
+# Dependency order is one way: tasksets -> generation -> judging -> analysis -> runs.
+# Layers are listed highest first; a module may import only modules below it.
+[[tool.importlinter.contracts]]
+name = "Modules follow the one-way dependency order"
+type = "layers"
+layers = [
+    "eval_skeleton.modules.runs",
+    "eval_skeleton.modules.analysis",
+    "eval_skeleton.modules.judging",
+    "eval_skeleton.modules.generation",
+    "eval_skeleton.modules.tasksets",
+]
+
+# structure.md: analysis may import tasksets and judging, but not generation.
+[[tool.importlinter.contracts]]
+name = "analysis does not import generation"
+type = "forbidden"
+source_modules = ["eval_skeleton.modules.analysis"]
+forbidden_modules = ["eval_skeleton.modules.generation"]
+
+# shared holds technical capability only and must not depend on any module.
+[[tool.importlinter.contracts]]
+name = "shared does not import modules"
+type = "forbidden"
+source_modules = ["eval_skeleton.shared"]
+forbidden_modules = ["eval_skeleton.modules"]
