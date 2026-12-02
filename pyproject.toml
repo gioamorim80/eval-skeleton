@@ -30,6 +30,8 @@ packages = ["src/eval_skeleton"]
 [tool.ruff]
 line-length = 100
 src = ["src", "apps"]
+# Spec documents hold illustrative Python sketches, not code to format.
+extend-exclude = [".kiro"]
 
 [tool.pytest.ini_options]
 testpaths = ["src", "apps"]
@@ -56,6 +58,8 @@ name = "analysis does not import generation"
 type = "forbidden"
 source_modules = ["eval_skeleton.modules.analysis"]
 forbidden_modules = ["eval_skeleton.modules.generation"]
+# analysis may import judging, which imports generation; only a direct import is forbidden.
+allow_indirect_imports = true
 
 # shared holds technical capability only and must not depend on any module.
 [[tool.importlinter.contracts]]
@@ -63,3 +67,65 @@ name = "shared does not import modules"
 type = "forbidden"
 source_modules = ["eval_skeleton.shared"]
 forbidden_modules = ["eval_skeleton.modules"]
+
+# Core isolation: only a module's own code may import its core/; others go through __init__.
+
+[[tool.importlinter.contracts]]
+name = "tasksets core is private"
+type = "forbidden"
+source_modules = [
+    "eval_skeleton.modules.generation",
+    "eval_skeleton.modules.judging",
+    "eval_skeleton.modules.analysis",
+    "eval_skeleton.modules.runs",
+]
+forbidden_modules = ["eval_skeleton.modules.tasksets.core"]
+allow_indirect_imports = true
+
+[[tool.importlinter.contracts]]
+name = "generation core is private"
+type = "forbidden"
+source_modules = [
+    "eval_skeleton.modules.tasksets",
+    "eval_skeleton.modules.judging",
+    "eval_skeleton.modules.analysis",
+    "eval_skeleton.modules.runs",
+]
+forbidden_modules = ["eval_skeleton.modules.generation.core"]
+allow_indirect_imports = true
+
+[[tool.importlinter.contracts]]
+name = "judging core is private"
+type = "forbidden"
+source_modules = [
+    "eval_skeleton.modules.tasksets",
+    "eval_skeleton.modules.generation",
+    "eval_skeleton.modules.analysis",
+    "eval_skeleton.modules.runs",
+]
+forbidden_modules = ["eval_skeleton.modules.judging.core"]
+allow_indirect_imports = true
+
+[[tool.importlinter.contracts]]
+name = "analysis core is private"
+type = "forbidden"
+source_modules = [
+    "eval_skeleton.modules.tasksets",
+    "eval_skeleton.modules.generation",
+    "eval_skeleton.modules.judging",
+    "eval_skeleton.modules.runs",
+]
+forbidden_modules = ["eval_skeleton.modules.analysis.core"]
+allow_indirect_imports = true
+
+[[tool.importlinter.contracts]]
+name = "runs core is private"
+type = "forbidden"
+source_modules = [
+    "eval_skeleton.modules.tasksets",
+    "eval_skeleton.modules.generation",
+    "eval_skeleton.modules.judging",
+    "eval_skeleton.modules.analysis",
+]
+forbidden_modules = ["eval_skeleton.modules.runs.core"]
+allow_indirect_imports = true

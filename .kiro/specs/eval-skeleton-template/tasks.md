@@ -8,25 +8,25 @@ Each module keeps this layout: implementation under `core/`, public API in `__in
 
 ## Tasks
 
-- [ ] 1. Shared foundation and import-linter core isolation
-  - [ ] 1.1 Implement `shared.config`
+- [x] 1. Shared foundation and import-linter core isolation
+  - [x] 1.1 Implement `shared.config`
     - In `src/eval_skeleton/shared/config/__init__.py` add `load_env`, `get_str`, `get_bool`, `get_int` and the constants for `OPENROUTER_API_KEY`, `APP_LIVE_RUNS_ENABLED` (default false) and `APP_LIVE_RUN_MAX_PROMPTS` (default 5)
     - Load `.env` with python-dotenv when the file exists; `required=True` raises an error that names the variable and never prints its value
     - _Requirements: 22.1, 22.3, 22.5_
 
-  - [ ] 1.2 Implement `shared.logging` with `LogContext`
+  - [x] 1.2 Implement `shared.logging` with `LogContext`
     - In `src/eval_skeleton/shared/logging/__init__.py` and `context.py` add `get_logger`, the frozen `LogContext` (`for_run`, `for_call`, `extra`), `log(logger, level, msg, ctx, fields=...)` and `chars(text)`
     - `for_call` returns a new object and leaves the parent unchanged; `extra()` holds only the non-None keys among `run_id` and `response_id`; no `contextvars`, no module-level mutable state
     - _Requirements: 22.4, 22.7, 22.9, 22.10, 22.11, 22.12, 22.13, 25.12_
 
-  - [ ] 1.3 Add the core-isolation contracts and create `docs/decisions.md`
+  - [x] 1.3 Add the core-isolation contracts and create `docs/decisions.md`
     - Create an empty `core/__init__.py` in each of the five module directories under `src/eval_skeleton/modules/` so every module named in a contract exists from the start
     - In `pyproject.toml` add one `forbidden` contract per module M, with `source_modules` set to the other four modules, `forbidden_modules` set to `eval_skeleton.modules.M.core` and `allow_indirect_imports = true`; this keeps each public `__init__` free to import its own `core` and avoids the self-import hits that a single five-by-five contract with `ignore_imports` would report
     - Run `uv run lint-imports` and confirm each contract passes, then confirm it fails on a temporary cross-module `core` import that you remove again; keep the three existing contracts and every other existing setting unchanged; record the per-module form as a deviation from the design's single contract in `docs/decisions.md`
     - Create `docs/decisions.md` with a heading and the first one-sentence entries (log context passed through `extra` per call, log lines joined on `response_id`, character counts only in logs)
     - _Requirements: 23.2, 23.3, 23.4, 23.5, 23.9, 25.2, 25.7, 25.12_
 
-  - [ ] 1.4 Implement `shared.http` with retry and backoff
+  - [x] 1.4 Implement `shared.http` with retry and backoff
     - In `src/eval_skeleton/shared/http/__init__.py` add `build_async_client(timeout_s=60.0)` and `send_with_retry(client, request, max_retries=3, log_ctx=None)` returning a response or a `RetryExhaustedError` value instead of raising
     - Retry on 429, any 5xx and `httpx.TimeoutException` with exponential backoff and jitter; return other 4xx immediately; log only status, attempt and delay through `log`
     - The function takes no model id, task id, condition or sample index
@@ -42,23 +42,23 @@ Each module keeps this layout: implementation under `core/`, public API in `__in
     - Cover env defaults and flags, a missing required variable, retry on 429, 5xx and timeout, no retry on 404, and the exhausted-retries error value (mirror case: success after one retry)
     - _Requirements: 5.2, 5.3, 5.4, 5.5, 22.1, 22.3_
 
-- [ ] 2. Checkpoint - shared foundation
+- [x] 2. Checkpoint - shared foundation
   - Ensure `uv run ruff check .`, `uv run ruff format --check .`, `uv run pytest -q` and `uv run lint-imports` pass, ask the user if questions arise.
 
-- [ ] 3. Tasksets module
-  - [ ] 3.1 Implement models, loaders, serializers and hashes
+- [x] 3. Tasksets module
+  - [x] 3.1 Implement models, loaders, serializers and hashes
     - Create `core/models.py` (`Task`, `TaskSet`, `Rubric`, `CalibrationItem`), `core/taskset_io.py` and `core/rubric_io.py` under `src/eval_skeleton/modules/tasksets/`
     - Add `load_taskset`, `dump_taskset`, `taskset_hash`, `load_rubric`, `dump_rubric`, `rubric_hash`, `TasksetValidationError`, `RubricValidationError`; hash the canonical JSON dump of the parsed model (sorted keys, no whitespace)
     - Reject duplicate task ids naming the id, missing `name`/`version`/`tasks`/labels/judge instructions naming the field, fewer than two labels, duplicate or empty label and flag definitions, and a flag named like a label
     - Wire these names into `__init__.py` with `__all__`
     - _Requirements: 1.1, 1.2, 1.3, 1.4, 1.5, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 3.1, 3.2, 3.3, 23.1_
 
-  - [ ] 3.2 Implement the calibration set loader
+  - [x] 3.2 Implement the calibration set loader
     - Create `core/calibration_io.py` with `load_calibration_set(path, rubric)` and `CalibrationValidationError`; validate non-empty `response_id` and a label in the rubric label set, report line numbers, reject a duplicated Response_ID naming it and both line numbers
     - Export it in `__init__.py`
     - _Requirements: 13.9, 13.10_
 
-  - [ ] 3.3 Implement the validation command
+  - [x] 3.3 Implement the validation command
     - Create `core/validate.py` (logic) and a thin `src/eval_skeleton/modules/tasksets/validate.py` with a `__main__` guard that calls it, so `python -m eval_skeleton.modules.tasksets.validate <file>` works without editing `__init__.py`; print kind, name, version and hash and exit 0, or print errors and exit 1
     - _Requirements: 3.4, 3.5_
 
@@ -85,31 +85,31 @@ Each module keeps this layout: implementation under `core/`, public API in `__in
     - Cover a label outside the rubric with its line number, a duplicated Response_ID with both line numbers, exit code 0 for a valid file and non-zero for an invalid file
     - _Requirements: 1.4, 2.4, 3.4, 3.5, 13.9, 13.10_
 
-- [ ] 4. Checkpoint - tasksets
+- [x] 4. Checkpoint - tasksets
   - Ensure `uv run ruff check .`, `uv run ruff format --check .`, `uv run pytest -q` and `uv run lint-imports` pass, ask the user if questions arise.
 
-- [ ] 5. Generation module
-  - [ ] 5.1 Implement models, provider protocol, response id and token estimate
+- [x] 5. Generation module
+  - [x] 5.1 Implement models, provider protocol, response id and token estimate
     - Create `core/models.py` (`ModelPrice`, `Response`, `ErrorDetail`, `GenerationParams` with defaults temperature 0.7 and `max_tokens` 1024), `core/provider.py` (`ModelProvider` Protocol with async `complete(..., log_ctx)` and async `price_list()`) and `core/response_id.py` (`compute_response_id`, `token_estimate`)
     - `compute_response_id` is the first 16 hex characters of SHA-256 over the compact JSON array of the four values; `token_estimate` is characters of all message contents divided by 4, rounded up
     - _Requirements: 4.1, 7.2, 7.6, 7.8, 7.9, 16.2_
 
-  - [ ] 5.2 Implement `FakeProvider`
+  - [x] 5.2 Implement `FakeProvider`
     - Create `core/fake_provider.py` with `seed`, `failure_rate`, `scripted_failures`, `scripted_judge_replies`, `prices` and `reports_cost`
     - Seed a local `random.Random` from SHA-256 of the canonical call inputs; decide failures from a derived seed so they do not depend on call order; cap text at `4 * max_tokens` characters; prompt tokens equal `token_estimate(messages)`; completion tokens equal characters divided by 4 rounded up; `price_list()` returns exactly the configured prices; Reported_Cost is set only for models whose `reports_cost` is true; no network
     - _Requirements: 4.3, 4.4, 4.5, 4.6, 4.7, 4.8, 4.9, 4.10, 4.11, 4.12_
 
-  - [ ] 5.3 Implement `OpenRouterProvider`
+  - [x] 5.3 Implement `OpenRouterProvider`
     - Create `core/openrouter_provider.py`: read the key through `shared.config` and raise `OpenRouterConfigError` naming `OPENROUTER_API_KEY` when absent; send temperature and `max_tokens`; 60 s timeout; use `shared.http.send_with_retry`; return an `ErrorDetail` Response instead of raising; map the reported cost and the returned model id
     - `price_list()` calls the OpenRouter models endpoint, parses per-token prices and memoizes them in memory
     - _Requirements: 5.1, 5.2, 5.3, 5.4, 5.5, 5.6, 5.7, 5.8, 5.9, 22.5_
 
-  - [ ] 5.4 Implement the response cache, `generate` and `is_cached`
+  - [x] 5.4 Implement the response cache, `generate` and `is_cached`
     - Create `core/cache.py` and `core/service.py`: cache under `.cache/generation/<key>.json` keyed by model id, messages, params and sample index; atomic write via temp file and `os.replace`; unparseable files count as a miss with a warning; error Responses are never written
     - `generate` and `is_cached` rebind `response_id` to the current call and set `cache_hit`; `is_cached` never calls a provider; log through `log` with `log_ctx`
     - _Requirements: 6.1, 6.2, 6.3, 6.4, 6.5, 6.6, 6.7, 6.8, 6.9, 6.10, 7.1, 7.6_
 
-  - [ ] 5.5 Wire the generation public API
+  - [x] 5.5 Wire the generation public API
     - Export `ModelProvider`, `ModelPrice`, `Response`, `ErrorDetail`, `GenerationParams`, `FakeProvider`, `OpenRouterProvider`, `OpenRouterConfigError`, `generate`, `is_cached`, `compute_response_id`, `token_estimate` in `__init__.py` `__all__`
     - _Requirements: 4.2, 6.10, 7.9, 23.1, 23.2_
 
@@ -139,24 +139,24 @@ Each module keeps this layout: implementation under `core/`, public API in `__in
     - Cover a success response with returned model id and cost, retry then success, exhausted retries giving an Error_Record, a 4xx without retry, a missing key error naming the variable, `temperature` and `max_tokens` in the request body, and `price_list()` parsing
     - _Requirements: 5.1, 5.3, 5.4, 5.5, 5.6, 5.8, 5.9_
 
-- [ ] 6. Checkpoint - generation
+- [x] 6. Checkpoint - generation
   - Ensure `uv run ruff check .`, `uv run ruff format --check .`, `uv run pytest -q` and `uv run lint-imports` pass, ask the user if questions arise.
 
-- [ ] 7. Judging module
-  - [ ] 7.1 Implement judge models and the prompt builder
+- [x] 7. Judging module
+  - [x] 7.1 Implement judge models and the prompt builder
     - Create `core/models.py` (`JudgeInput` with task prompt, response text, response id and error flag, no Candidate_Identity; `Judgement` with label, flags, reason, token, cost and latency fields, `cache_hit`, `error`) and `core/prompt.py` (`judge_prompt_messages(task_prompt, response_text, rubric)`)
     - Wrap the response in the fixed delimiters, neutralize any closing delimiter inside it, say the block is untrusted data, ask for one label, flags and a one-sentence reason and never a score; never include the Response_ID
     - _Requirements: 8.1, 8.2, 8.3, 8.4, 8.11, 22.17_
 
-  - [ ] 7.2 Implement judge output parsing
+  - [x] 7.2 Implement judge output parsing
     - Create `core/parsing.py`: strip a Markdown code fence, `json.loads`, validate with a per-call pydantic model built from the rubric (label in the closed set, flags subset, non-empty reason); every failure becomes an error `Judgement` that keeps the raw output in `error.message`
     - _Requirements: 9.1, 9.2, 9.3, 9.6_
 
-  - [ ] 7.3 Implement the judgement cache
+  - [x] 7.3 Implement the judgement cache
     - Create `core/cache.py` under `.cache/judging/<key>.json`; key is judge model id, judge prompt messages, judge params (temperature and max tokens) and rubric hash, with no sample index and no Response_ID; atomic writes; error Judgements never written; never touch `.cache/generation/`
     - _Requirements: 10.1, 10.2, 10.4, 10.5, 10.6, 10.7, 10.9_
 
-  - [ ] 7.4 Implement `judge`, `is_cached` and the public API
+  - [x] 7.4 Implement `judge`, `is_cached` and the public API
     - Create `core/service.py`: `judge` returns an error Judgement without calling the provider when `response_is_error` is true, returns an error Judgement when the provider call fails, defaults to temperature 0 and 256 tokens when the caller passes none, rebinds `response_id` on cache hits, and logs only `run_id` and `response_id` through `log` with messages free of candidate values
     - `is_cached` builds the same key and checks for a parseable entry; export `JudgeInput`, `Judgement`, `judge`, `is_cached`, `judge_prompt_messages` in `__init__.py`
     - _Requirements: 8.12, 9.4, 9.5, 9.7, 10.3, 10.8, 10.10, 22.9, 22.16, 23.1_
@@ -178,45 +178,45 @@ Each module keeps this layout: implementation under `core/`, public API in `__in
     - **Property 20: Judgement cache key sensitivity**
     - **Validates: Requirements 9.7, 10.2, 10.3, 10.4, 10.5, 10.7, 10.8, 10.10**
 
-  - [ ] 7.8 Write unit tests for judge independence
+  - [x] 7.8 Write unit tests for judge independence
     - Create `tests/test_judge_independence.py`: the Judge_Input, prompt, Judgement and cache key hold no Candidate_Identity value; two calls that differ only in `response_id` share one key and the second is a cache hit; a different task prompt, response text, model, parameter or rubric hash gives a different key (mirror case)
     - _Requirements: 8.3, 10.2, 10.6, 22.17, 24.37_
 
-- [ ] 8. Checkpoint - judging
+- [x] 8. Checkpoint - judging
   - Ensure `uv run ruff check .`, `uv run ruff format --check .`, `uv run pytest -q` and `uv run lint-imports` pass, ask the user if questions arise.
 
-- [ ] 9. Analysis module
-  - [ ] 9.1 Implement `bootstrap_ci`
+- [x] 9. Analysis module
+  - [x] 9.1 Implement `bootstrap_ci`
     - Create `core/bootstrap.py`: 2,000 task-level resamples with a fixed seed using numpy, 2.5th and 97.5th percentiles, optional `group_ids` so all samples of a task enter or leave together, canonical ordering of groups before resampling, `ValueError` on an empty list, plus an interval-overlap comparison `compare_rates` returning "different" or "no clear difference on this set"
     - _Requirements: 12.1, 12.2, 12.3, 12.4, 12.5, 12.6, 12.7_
 
-  - [ ] 9.2 Implement scoring and rates
+  - [x] 9.2 Implement scoring and rates
     - Create `core/scoring.py`: `Outcome`, `ScoringFunction`, `ScoredItem`, `score`, `ScoringError` (names the Task `id`), `RateResult`, `rates_from_outcomes`; error Judgements skip the scoring function, are excluded from every denominator and counted; n of 0 gives an undefined rate with no interval; no provider access
     - _Requirements: 11.1, 11.2, 11.3, 11.4, 11.5, 11.6, 11.9, 11.10, 11.11_
 
-  - [ ] 9.3 Implement Cohen's kappa and the agreement report
+  - [x] 9.3 Implement Cohen's kappa and the agreement report
     - Create `core/kappa.py`: `cohens_kappa` returning kappa (None when undefined) and a `ConfusionMatrix` with human rows and judge columns, `ValueError` on unequal lengths; `agreement_report` joining on `response_id`, counting matched, excluded-error, unmatched calibration ids and unmatched judgements, raising on a repeated Judgement `response_id`, and setting `rankable` false with a warning when kappa is below 0.6 or undefined
     - _Requirements: 13.1, 13.5, 13.6, 13.7, 13.8, 13.11, 13.12, 13.13_
 
-  - [ ] 9.4 Implement `length_bias`
+  - [x] 9.4 Implement `length_bias`
     - Create `core/length_bias.py`: per label count, mean length (None when empty) and point-biserial r (None for zero members, all members, constant lengths or fewer than two items, never NaN); `flagged` true when any |r| exceeds 0.3; `ValueError` on unequal lengths or an unknown label; accepts plain numbers only
     - _Requirements: 14.1, 14.2, 14.3, 14.4, 14.5, 14.6, 14.10_
 
-  - [ ] 9.5 Implement `consistency_score`
+  - [x] 9.5 Implement `consistency_score`
     - Create `core/consistency.py`: share of tasks whose k labels are identical; tasks with any error sample leave the denominator and are counted; None when no task remains
     - _Requirements: 14.11, 14.12, 14.13_
 
-  - [ ] 9.6 Wire the analysis public API and log context
+  - [x] 9.6 Wire the analysis public API and log context
     - Export `Outcome`, `ScoringFunction`, `ScoredItem`, `score`, `ScoringError`, `RateResult`, `rates_from_outcomes`, `bootstrap_ci`, `compare_rates`, `cohens_kappa`, `ConfusionMatrix`, `agreement_report`, `AgreementReport`, `length_bias`, `LengthBiasResult`, `consistency_score` in `__init__.py`
     - Give each function that logs a `log_ctx` keyword and log counts only, with `run_id` as the only extra key and no Task `id`, model id, condition or sample index
     - _Requirements: 11.9, 11.10, 11.11, 22.7, 22.16, 23.1_
 
-  - [ ] 9.7 Write property test for the scoring path
+  - [x] 9.7 Write property test for the scoring path
     - Create `tests/test_scoring.py`
     - **Property 21: Scoring excludes errors and sums to one**
     - **Validates: Requirements 11.3, 11.7, 11.8**
 
-  - [ ] 9.8 Write property test for `bootstrap_ci`
+  - [x] 9.8 Write property test for `bootstrap_ci`
     - Create `tests/test_bootstrap.py`
     - **Property 22: Bootstrap interval validity and determinism**
     - Add a unit test that an empty list raises `ValueError`
@@ -228,7 +228,7 @@ Each module keeps this layout: implementation under `core/`, public API in `__in
     - **Property 24: Task-grouped resampling keeps samples together**
     - **Validates: Requirements 12.6, 12.7**
 
-  - [ ] 9.10 Write property test for `cohens_kappa`
+  - [x] 9.10 Write property test for `cohens_kappa`
     - Create `tests/test_kappa.py`
     - **Property 25: Cohen's kappa bounds and symmetry**
     - Add unit tests for empty sequences and expected agreement of 1 returning None, and unequal lengths raising
@@ -257,62 +257,62 @@ Each module keeps this layout: implementation under `core/`, public API in `__in
     - Create `tests/test_logging.py` with `caplog` and **Property 58: Analysis functions neither take nor log candidate values**
     - **Validates: Requirements 11.10, 11.11, 22.16, 24.38**
 
-- [ ] 10. Checkpoint - analysis
+- [x] 10. Checkpoint - analysis
   - Ensure `uv run ruff check .`, `uv run ruff format --check .`, `uv run pytest -q` and `uv run lint-imports` pass, ask the user if questions arise.
 
 - [ ] 11. Runs module
-  - [ ] 11.1 Implement run models and `RunConfig` validation
+  - [x] 11.1 Implement run models and `RunConfig` validation
     - Create `src/eval_skeleton/modules/runs/core/models.py`: `Condition`, `FakeProviderSettings`, `RunConfig` (strict positive ints for `max_concurrency`, `max_tokens`, `judge_max_tokens`; temperatures in 0.0 to 2.0; positive `max_cost_usd`; unique candidate ids and condition names; family override checks; `provider` literal with the `fake_provider` cross-check; defaults from Requirement 15), `RunStatus`, `CostEstimate`, `RunManifest`, `GroupTable`, `UnitRecord`, `RunResult` and the typed errors `RunRefusedError`, `RefusedRunLoadError`, `RunNotFoundError`
     - Add a YAML loader that raises errors naming the field and a dry-run count validator (positive integer)
     - _Requirements: 15.1, 15.2, 15.3, 15.4, 15.5, 15.7, 15.8, 15.9, 15.10, 15.11, 15.12, 15.13, 15.14, 15.15, 15.16, 17.4, 19.2, 19.3, 19.8, 19.12, 20.3_
 
-  - [ ] 11.2 Implement the family functions
+  - [x] 11.2 Implement the family functions
     - Create `core/family.py` with `resolve_family` (override first, else the prefix before the first slash, case-insensitive, no family when no slash and no override) and `families_conflict`; keep them in `runs`, not `judging` or `shared`
     - _Requirements: 8.5, 8.6, 8.7, 8.8, 8.9, 8.10, 8.13_
 
-  - [ ] 11.3 Implement the provider factory
+  - [x] 11.3 Implement the provider factory
     - Create `core/provider_factory.py`: `build_provider(config)` returns a `FakeProvider` built from the `fake_provider` seed, failure rate, prices and `reports_cost`, or an `OpenRouterProvider`
     - _Requirements: 4.13, 16.10_
 
-  - [ ] 11.4 Implement cost estimation and spend tracking
+  - [x] 11.4 Implement cost estimation and spend tracking
     - Create `core/cost.py`: `estimate_cost` over every call not served from cache using `generation.is_cached` and `judging.is_cached`, Price_List prices only, prompt tokens from `token_estimate`, completion allowance `max_tokens` or `judge_max_tokens`, judge prompt tokens from the empty-response judge prompt plus `max_tokens`; `actual_spend` (zero for cache, else Reported_Cost, else Price_List times tokens); `SpendTracker` with an `asyncio.Lock`, source counters and `calls_not_made`
     - _Requirements: 16.1, 16.2, 16.3, 16.4, 16.7, 16.12, 16.13, 19.3_
 
-  - [ ] 11.5 Implement `split_groups`
+  - [x] 11.5 Implement `split_groups`
     - Create `core/groups.py` with `GroupItem`, `GroupData` and the pure `split_groups(result)`: one `GroupData` per candidate and condition in run order (model outer, condition inner), empty items for a pair without Responses, items ordered by task position then sample index independent of the order of the input lists, error flags and Judgement error markers preserved, response length 0 for an Error_Record, only types from `runs`, `tasksets` and `judging`, no file, network or provider access
     - _Requirements: 26.1, 26.2, 26.3, 26.4, 26.5, 26.7, 26.8_
 
-  - [ ] 11.6 Implement manifests and the result store
+  - [x] 11.6 Implement manifests and the result store
     - Create `core/manifest.py` (manifest assembly, git commit lookup recording `unknown` with a warning, latency p50 and p95 from non-error non-cached Responses, distinct returned model ids, no secrets, Refused_Manifest with zero tokens and cost) and `core/result_store.py` (atomic `write_result` at the top level of `output_dir`, `write_refused` into `refused/`, `load_run` by path or id, `list_runs` scanning the top level only and skipping invalid files with a warning)
     - `load_run` raises `RefusedRunLoadError` for a refused id or path, `RunNotFoundError` for an unknown id, and an error naming the file and field for invalid JSON
     - _Requirements: 19.2, 19.4, 19.5, 19.6, 19.7, 19.8, 19.9, 19.11, 19.13, 20.1, 20.2, 20.5, 20.6, 20.7, 20.8, 20.9, 20.10, 20.11, 20.12, 20.13, 20.14, 20.15_
 
-  - [ ] 11.7 Implement `build_group_tables`
+  - [x] 11.7 Implement `build_group_tables`
     - Create `core/grouping.py`: call `split_groups`, then for each Group call `consistency_score` and `length_bias` on that Group's plain lists only, count errors from the flags, and return `dict[model id][condition name] -> GroupTable`; one table per config pair, zero counts and `consistency` None for an empty Group; no `score` or `rates_from_outcomes` call, so no Rate enters a table
     - _Requirements: 18.4, 18.15, 20.15_
 
-  - [ ] 11.8 Implement preflight and `estimate_run`
+  - [x] 11.8 Implement preflight and `estimate_run`
     - Create `core/preflight.py`: refusal checks in the fixed order (invalid config, missing task set or rubric path, missing or empty system prompt file, missing family, family conflict, missing price, estimate above the cap) shared by `estimate_run` and `execute_run`; dry runs limit the task set to the first N tasks before the estimate
     - `estimate_run` returns an `EstimateOutcome` with the estimate, the cap and either `would_be_refused` with the reason or the per-model breakdown; it makes no completion call, writes no file and creates no `LogContext`
     - _Requirements: 7.5, 8.5, 8.7, 8.9, 15.5, 15.6, 16.5, 16.6, 16.15, 17.1, 17.2, 17.5, 19.14, 22.7_
 
-  - [ ] 11.9 Implement concurrency and `execute_run`
+  - [-] 11.9 Implement concurrency and `execute_run`
     - Create `core/concurrency.py` and `core/pipeline.py`: assign the `run_id` and build `LogContext.for_run` first; run preflight and write the Refused_Manifest before raising `RunRefusedError` (log and still raise if the write fails); emit one Mapping_Line per Response_ID before dispatch; build condition messages (system prompt file then task prompt, or the task prompt alone); one `asyncio.Semaphore(max_concurrency)` shared by generation and judge calls
     - Classify each call with `is_cached` before consulting the tracker: cached calls are always served at zero spend, paid calls stop once accumulated spend reaches the cap and count toward `calls_not_made`, including a judge call whose Response was never generated; build a `JudgeInput` with no Candidate_Identity; write results into slots in the fixed order of task, candidate, condition and sample; set status `stopped_cost_cap` if and only if `calls_not_made` is at least 1; build group tables with `build_group_tables`, write the result atomically and return the `RunResult`
     - `execute_run` takes no Scoring_Function and computes no Rate
     - _Requirements: 7.3, 7.4, 7.5, 8.5, 8.9, 16.7, 16.8, 16.9, 16.13, 16.16, 17.3, 18.1, 18.2, 18.3, 18.5, 18.6, 18.7, 18.8, 18.9, 18.10, 18.11, 18.12, 18.14, 18.15, 19.1, 19.10, 22.7, 22.8, 22.14, 22.15_
 
-  - [ ] 11.10 Wire the runs public API
+  - [~] 11.10 Wire the runs public API
     - Export `Condition`, `RunConfig`, `RunStatus`, `CostEstimate`, `RunManifest`, `GroupTable`, `RunResult`, `UnitRecord`, `GroupItem`, `GroupData`, `EstimateOutcome`, `execute_run`, `estimate_run`, `load_run`, `list_runs`, `split_groups`, `RunRefusedError`, `RefusedRunLoadError`, `RunNotFoundError` in `__init__.py` `__all__`
     - _Requirements: 20.9, 23.1, 26.1_
 
-  - [ ] 11.11 Implement the CLI
+  - [~] 11.11 Implement the CLI
     - Create `src/eval_skeleton/modules/runs/cli.py` with `main(argv)` and `--config`, `--dry-run N`, `--estimate-only`; exit codes 0 (completed or estimate within cap), 1 (invalid config or other error), 2 (refusal, or an estimate-only run that would be refused), 3 (`stopped_cost_cap`), 4 (missing `OPENROUTER_API_KEY` with provider `openrouter`)
     - A refused real run prints the reason and the Refused_Manifest path and no result path; `--estimate-only` writes nothing and prints the estimate, the cap and the "would be refused" statement when it applies; `--estimate-only --dry-run N` estimates the first N tasks; no key or network is needed with provider `fake`; no Scoring_Function and no Rate
     - Add a `__main__` guard so `python -m eval_skeleton.modules.runs.cli` runs; add no `[project.scripts]` entry
     - _Requirements: 17.1, 21.1, 21.2, 21.3, 21.4, 21.5, 21.6, 21.7, 21.8, 21.9, 21.10, 21.11, 21.12, 21.13, 21.14, 21.15, 25.3_
 
-  - [ ] 11.12 Create example fixtures and shared test helpers
+  - [~] 11.12 Create example fixtures and shared test helpers
     - Under `src/eval_skeleton/modules/runs/tests/fixtures/` add `tasks.yaml` (at least 4 tasks with distinctive ids), `rubric.yaml` (at least 3 labels and 1 flag), `system_prompt.txt` and `run_config.yaml` (two candidates and a judge from different families with distinctive ids, two conditions, k of 3, `provider: fake`, a `fake_provider` block with prices for all three models and `reports_cost` true for one candidate only)
     - Add `tests/conftest.py` with a temporary workspace fixture (cache and output directories), a recording FakeProvider that tracks call counts and peak simultaneous calls, and a helper that loads the example config
     - _Requirements: 24.1, 24.4, 24.8_
@@ -324,7 +324,7 @@ Each module keeps this layout: implementation under `core/`, public API in `__in
     - Add examples for defaults, `max_concurrency` values 0, -1, 2.5, `true` and "8" rejected and a valid value accepted, and invalid `max_tokens`, `judge_max_tokens`, `temperature`, `judge_temperature`
     - **Validates: Requirements 4.13, 15.2, 15.3, 15.8, 15.9, 15.10, 15.11, 15.12, 15.13, 15.14, 15.15, 15.16, 24.18, 24.28**
 
-  - [ ] 11.14 Write property test for family resolution
+  - [~] 11.14 Write property test for family resolution
     - Create `tests/test_family.py`
     - **Property 16: Family resolution and conflict detection**
     - Add examples called directly and through the run: no slash and no override, override on the judge, override on a candidate, case-different match, same-family refusal, different-family acceptance
@@ -380,7 +380,7 @@ Each module keeps this layout: implementation under `core/`, public API in `__in
     - Add an example that compares Run_Results for `max_concurrency` 1, 2 and 8
     - **Validates: Requirements 18.10, 18.12, 18.13, 24.16, 24.17**
 
-  - [ ] 11.22 Write property tests for the cost cap
+  - [~] 11.22 Write property tests for the cost cap
     - Create `tests/test_cost_cap.py` with a `partially_cached_capped_configs()` strategy
     - **Property 40: Cost estimate is a true upper bound**
     - **Property 41: Cost cap overshoot is bounded**
@@ -402,20 +402,20 @@ Each module keeps this layout: implementation under `core/`, public API in `__in
     - Cover a successful run (exit 0 and the printed fields), a refused real run (reason printed, exit 2, Refused_Manifest in `refused/`, no Run_Result), `stopped_cost_cap` (exit 3, distinct from 2), `--estimate-only` above the cap (exit 2, no new file), within the cap (exit 0, no provider call, no file), with a same-family judge (exit 2, no file), `--dry-run`, an invalid config and a missing key with provider `openrouter`
     - _Requirements: 21.1, 21.3, 21.4, 21.5, 21.6, 21.7, 21.10, 21.11, 21.12, 21.13, 21.14, 24.14, 24.23, 24.24_
 
-- [ ] 12. Checkpoint - runs
+- [~] 12. Checkpoint - runs
   - Ensure `uv run ruff check .`, `uv run ruff format --check .`, `uv run pytest -q` and `uv run lint-imports` pass, ask the user if questions arise.
 
 - [ ] 13. End-to-end tests, logging tests and documentation
-  - [ ] 13.1 Create the calibration fixture
+  - [~] 13.1 Create the calibration fixture
     - Write a small script (not shipped) that runs the example config with FakeProvider and computes Response_IDs with `compute_response_id`, then write `src/eval_skeleton/modules/analysis/tests/fixtures/calibration.jsonl` with at least 8 items whose ids match Responses of the example run and one id that matches none; include both agreeing and disagreeing human labels
     - _Requirements: 24.2_
 
-  - [ ] 13.2 Complete `docs/decisions.md`, `.env.example` and dependency checks
+  - [~] 13.2 Complete `docs/decisions.md`, `.env.example` and dependency checks
     - Append every remaining one-sentence entry listed under "docs/decisions.md content" in the design (token estimate and price rules, Reported_Cost fallback, content hashes, `refused/` folder, estimate-only, shared semaphore, `is_cached`, FakeProvider seeding, cost cap on paid calls only, provider settings, judgement cache key, grouping, Group_Tables, no Scoring_Function in `runs`, `split_groups`, Run_Result order records, canonical bootstrap order, analysis logging, family functions in `runs`)
     - Append to `.env.example` any new variable the code reads (none expected); confirm `.gitignore` ignores `.cache/` and does not ignore `apps/*/results`; regenerate `requirements.txt` only if `pyproject.toml` dependencies changed, and confirm `apps/` is untouched with `git status`
     - _Requirements: 22.2, 23.9, 25.5, 25.8, 25.9, 25.10, 25.11, 25.12, 25.13_
 
-  - [ ] 13.3 Write the end-to-end test
+  - [~] 13.3 Write the end-to-end test
     - Create `src/eval_skeleton/modules/runs/tests/test_pipeline_e2e.py`: run the CLI with FakeProvider on the example files in a temporary directory (two candidates, two conditions, k of 3), check the written JSON, and use `tmp_path` for `.cache/` and the output directory
     - Cover judge agreement and disagreement with the calibration fixture through `agreement_report`, and an estimate below and above the cap
     - _Requirements: 24.3, 24.4, 24.5, 24.6, 24.8_
@@ -434,7 +434,7 @@ Each module keeps this layout: implementation under `core/`, public API in `__in
     - Create `runs/tests/test_independence.py` with **Property 54: Candidate identity never reaches the judge**, using a recording provider and two candidates that return identical text
     - **Validates: Requirements 8.3, 10.2, 18.7, 22.15, 22.16, 22.17, 24.37**
 
-- [ ] 14. Final checkpoint - full quality gates
+- [~] 14. Final checkpoint - full quality gates
   - Ensure `uv run ruff check .`, `uv run ruff format --check .`, `uv run pytest -q` and `uv run lint-imports` pass with the smoke test unchanged, ask the user if questions arise.
 
 ## Notes
