@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Ruff check on save",
+      "trigger": "PostFileSave",
+      "description": "Run ruff check when a .py file under src/ or apps/ is saved",
+      "matcher": "(^|/)(src|apps)/.*\\.py$",
+      "action": {
+        "type": "command",
+        "command": "uv run ruff check .",
+        "timeout": 60
+      }
+    }
+  ]
+}
