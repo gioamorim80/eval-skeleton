@@ -1,0 +1,31 @@
+# Paths are relative to this file. The `example_config` helper in
+# tests/conftest.py resolves them and points output_dir at a temp directory;
+# `execute_run` itself uses paths as given (relative to the working directory).
+taskset_path: tasks.yaml
+rubric_path: rubric.yaml
+candidate_model_ids:
+  - alphacorp/cand-one
+  - betalabs/cand-two
+judge_model_id: gammaai/judge-one
+conditions:
+  - name: plain
+  - name: constitution
+    system_prompt_path: system_prompt.txt
+k: 3
+temperature: 0.7
+max_tokens: 256
+judge_max_tokens: 128
+max_concurrency: 4
+max_cost_usd: 5.0
+seed: 0
+output_dir: out
+provider: fake
+fake_provider:
+  seed: 0
+  failure_rate: 0.0
+  prices:
+    alphacorp/cand-one: {prompt_usd_per_token: 0.000001, completion_usd_per_token: 0.000002}
+    betalabs/cand-two: {prompt_usd_per_token: 0.000002, completion_usd_per_token: 0.000004}
+    gammaai/judge-one: {prompt_usd_per_token: 0.000001, completion_usd_per_token: 0.000001}
+  reports_cost:
+    alphacorp/cand-one: true

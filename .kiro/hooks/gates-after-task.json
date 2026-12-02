@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Gates after each task",
+      "trigger": "PostTaskExec",
+      "description": "Run import-linter and the test suite after each spec task completes",
+      "action": {
+        "type": "command",
+        "command": "uv run lint-imports && uv run pytest -q",
+        "timeout": 300
+      }
+    }
+  ]
+}
