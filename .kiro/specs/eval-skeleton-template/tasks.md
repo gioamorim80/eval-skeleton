@@ -222,7 +222,7 @@ Each module keeps this layout: implementation under `core/`, public API in `__in
     - Add a unit test that an empty list raises `ValueError`
     - **Validates: Requirements 12.2, 12.3, 12.4, 12.5**
 
-  - [ ]* 9.9 Write property tests for comparison and task-level resampling
+  - [x]* 9.9 Write property tests for comparison and task-level resampling
     - Create `tests/test_comparison.py` (a separate file from 9.8 so both can run in one wave)
     - **Property 23: Model comparison follows interval overlap**
     - **Property 24: Task-grouped resampling keeps samples together**
@@ -240,7 +240,7 @@ Each module keeps this layout: implementation under `core/`, public API in `__in
     - Add examples for an item with no Judgement, a Judgement with no item, an error Judgement, matched-only kappa, and a repeated Judgement id raising
     - **Validates: Requirements 13.7, 13.8, 13.11, 13.12, 13.13, 13.14, 24.21**
 
-  - [ ]* 9.12 Write property tests and examples for `length_bias`
+  - [x]* 9.12 Write property tests and examples for `length_bias`
     - Create `tests/test_length_bias.py`
     - **Property 27: Length bias correlation bounds and flag logic**
     - **Property 28: Length bias is affine-invariant and order-independent**

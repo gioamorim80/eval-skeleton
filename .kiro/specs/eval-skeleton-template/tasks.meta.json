@@ -15,6 +15,14 @@
     "11.22 Write property tests for the cost cap": {
       "status": "passed",
       "lastRunTimestamp": 1796246292250
+    },
+    "9.12 Write property tests and examples for `length_bias`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796248105997
+    },
+    "9.9 Write property tests for comparison and task-level resampling": {
+      "status": "passed",
+      "lastRunTimestamp": 1796248109195
     }
   },
   "executionHistory": {
@@ -915,6 +923,30 @@
         "executionId": "c61d5b67-b80e-48d2-9281-2c403bb175a7",
         "chatSessionId": "sess_621e4da0-5d56-4a4f-9e3a-5b088d870b93",
         "timestamp": 1796247374187
+      }
+    ],
+    "9.9 Write property tests for comparison and task-level resampling": [
+      {
+        "executionId": "ad2b60c8-7889-4a5e-b7b3-a857b136f866",
+        "chatSessionId": "sess_5d84d1e7-2a6b-4f71-9913-05914fd41124",
+        "timestamp": 1796248073138
+      },
+      {
+        "executionId": "ad2b60c8-7889-4a5e-b7b3-a857b136f866",
+        "chatSessionId": "sess_5d84d1e7-2a6b-4f71-9913-05914fd41124",
+        "timestamp": 1796248116407
+      }
+    ],
+    "9.12 Write property tests and examples for `length_bias`": [
+      {
+        "executionId": "ad2b60c8-7889-4a5e-b7b3-a857b136f866",
+        "chatSessionId": "sess_5d84d1e7-2a6b-4f71-9913-05914fd41124",
+        "timestamp": 1796248073617
+      },
+      {
+        "executionId": "ad2b60c8-7889-4a5e-b7b3-a857b136f866",
+        "chatSessionId": "sess_5d84d1e7-2a6b-4f71-9913-05914fd41124",
+        "timestamp": 1796248116465
       }
     ]
   }
