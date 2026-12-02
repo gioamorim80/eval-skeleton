@@ -4,3 +4,28 @@
 - Log lines are joined on `response_id`: `runs` emits one Mapping_Line per Response_ID that states the four candidate values, and every other record carries only `run_id` and `response_id`, so `judging`, `analysis` and `shared.http` never receive or log candidate values.
 - Log lines record prompts, Responses and raw judge outputs as character counts only, through one `chars()` helper, so a secret or a long text cannot reach a log by interpolation.
 - Core isolation uses one `forbidden` import-linter contract per module (sources are the other four modules, forbidden is that module's `core`, `allow_indirect_imports = true`) instead of the design's single five-by-five contract, because a single contract with `ignore_imports` reports hits for each public `__init__` importing its own `core`.
+- Prompt tokens are estimated as `ceil(characters / 4)` with no tokenizer dependency, each non-cached call is charged its full completion allowance (`max_tokens` or `judge_max_tokens`) at the Price_List price, and the Cost_Estimate uses the Price_List only, so it is an upper bound for calls that miss the cache.
+- The Reported_Cost is used only for Actual_Spend, falling back to Price_List price times actual tokens, and cache hits add zero spend.
+- Content hashes are computed over each pydantic model's canonical JSON dump (sorted keys, no whitespace), not the raw YAML text, so formatting, comments and key order never affect the hash.
+- Refused manifests are written to a `refused/` subfolder inside the run's output directory, and `list_runs` scans only the top level, so a refused run can never be listed or shown by an app.
+- `--estimate-only` is an Estimate_Only_Check that never writes a file: over the cap or under any other refusal condition it prints the reason, states that the run would be refused and exits with the refusal code.
+- Concurrency uses one shared `asyncio.Semaphore(max_concurrency)` across generation and judge calls together, counting them as one pool per Requirement 18.10.
+- `generation` and `judging` each export `is_cached` so that `runs` can decide which calls hit the cache without reading cache files.
+- `FakeProvider` seeds its random generator from a SHA-256 of the canonical call inputs, not Python's salted `hash`, so output is stable across processes.
+- The cost cap stops paid (cache-miss) calls only, because a call served from cache costs nothing, so a run is `stopped_cost_cap` only when at least one paid call was not made and is `completed` otherwise.
+- A Run_Config selects its provider with `provider` (`openrouter` by default, or `fake`) and configures the FakeProvider with a `fake_provider` block that is required for `fake` and rejected for `openrouter`, so a config never carries settings the run would ignore.
+- The judgement cache key is the judge model id, the judge prompt, the judge parameters and the rubric hash, with no sample index and no Response_ID, so identical response text for the same task prompt shares one judgement.
+- `runs` splits results into Groups by Candidate_Model and Condition and calls `analysis` once per Group on plain lists, so `analysis` never receives or returns a model id or Condition name and its log records can never identify one.
+- Group_Tables are stored in the Run_Result as nested mappings (model id, then Condition name) and hold n, error counts, consistency and length bias only, because outcomes are app-defined and `runs` computes no Rate.
+- `runs` computes no Rate and receives no Scoring_Function, and apps compute Rates and Bootstrap_Intervals from a saved Run_Result through `split_groups` and `analysis.score` and `rates_from_outcomes`, so a change of scoring needs no paid call (25.13).
+- `split_groups` is a pure function of the Run_Result that returns plain Group_Data (Task, Judgement, response length, Response_ID, sample index, error flag) with no generation type, so `analysis` never imports `generation`.
+- The Run_Result stores its Tasks, its model and Condition order and one Response_ID-to-identity record per Response, because a Response carries only its opaque Response_ID and `split_groups` has no other source for them.
+- `bootstrap_ci` and `rates_from_outcomes` sort groups into a canonical order before resampling, so reordering the items of a Group never changes an interval.
+- `analysis` may receive Task `id` values as data (scoring, `ScoringError`, task-level resampling) but never writes one to a log, and its records carry `run_id` only.
+- `resolve_family` and `families_conflict` live in `runs` instead of `judging`, because they take Candidate_Model ids, which `judging` must not receive.
+- The `analysis` to `judging` contract uses `allow_indirect_imports = true`, because `analysis` legitimately reaches `generation` types only through `judging`'s public API.
+- `.kiro` is excluded from ruff, because it holds spec and tooling files that are not part of the package.
+- `bootstrap_ci` widens its bounds to include the point estimate, so a percentile interval from a skewed resample never excludes the value it reports.
+- The cost cap is checked after a call takes a semaphore slot, which bounds in-flight overshoot to calls already running instead of all queued calls.
+- A capped run keeps paid Responses whose judge call was not made, so the property that every Response has a Judgement (18.14) does not hold for `stopped_cost_cap` runs.
+- `shared.http` does not catch non-timeout transport errors, because each provider converts them into its own error record.

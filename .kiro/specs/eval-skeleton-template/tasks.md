@@ -260,7 +260,7 @@ Each module keeps this layout: implementation under `core/`, public API in `__in
 - [x] 10. Checkpoint - analysis
   - Ensure `uv run ruff check .`, `uv run ruff format --check .`, `uv run pytest -q` and `uv run lint-imports` pass, ask the user if questions arise.
 
-- [ ] 11. Runs module
+- [x] 11. Runs module
   - [x] 11.1 Implement run models and `RunConfig` validation
     - Create `src/eval_skeleton/modules/runs/core/models.py`: `Condition`, `FakeProviderSettings`, `RunConfig` (strict positive ints for `max_concurrency`, `max_tokens`, `judge_max_tokens`; temperatures in 0.0 to 2.0; positive `max_cost_usd`; unique candidate ids and condition names; family override checks; `provider` literal with the `fake_provider` cross-check; defaults from Requirement 15), `RunStatus`, `CostEstimate`, `RunManifest`, `GroupTable`, `UnitRecord`, `RunResult` and the typed errors `RunRefusedError`, `RefusedRunLoadError`, `RunNotFoundError`
     - Add a YAML loader that raises errors naming the field and a dry-run count validator (positive integer)
@@ -296,23 +296,23 @@ Each module keeps this layout: implementation under `core/`, public API in `__in
     - `estimate_run` returns an `EstimateOutcome` with the estimate, the cap and either `would_be_refused` with the reason or the per-model breakdown; it makes no completion call, writes no file and creates no `LogContext`
     - _Requirements: 7.5, 8.5, 8.7, 8.9, 15.5, 15.6, 16.5, 16.6, 16.15, 17.1, 17.2, 17.5, 19.14, 22.7_
 
-  - [-] 11.9 Implement concurrency and `execute_run`
+  - [x] 11.9 Implement concurrency and `execute_run`
     - Create `core/concurrency.py` and `core/pipeline.py`: assign the `run_id` and build `LogContext.for_run` first; run preflight and write the Refused_Manifest before raising `RunRefusedError` (log and still raise if the write fails); emit one Mapping_Line per Response_ID before dispatch; build condition messages (system prompt file then task prompt, or the task prompt alone); one `asyncio.Semaphore(max_concurrency)` shared by generation and judge calls
     - Classify each call with `is_cached` before consulting the tracker: cached calls are always served at zero spend, paid calls stop once accumulated spend reaches the cap and count toward `calls_not_made`, including a judge call whose Response was never generated; build a `JudgeInput` with no Candidate_Identity; write results into slots in the fixed order of task, candidate, condition and sample; set status `stopped_cost_cap` if and only if `calls_not_made` is at least 1; build group tables with `build_group_tables`, write the result atomically and return the `RunResult`
     - `execute_run` takes no Scoring_Function and computes no Rate
     - _Requirements: 7.3, 7.4, 7.5, 8.5, 8.9, 16.7, 16.8, 16.9, 16.13, 16.16, 17.3, 18.1, 18.2, 18.3, 18.5, 18.6, 18.7, 18.8, 18.9, 18.10, 18.11, 18.12, 18.14, 18.15, 19.1, 19.10, 22.7, 22.8, 22.14, 22.15_
 
-  - [~] 11.10 Wire the runs public API
+  - [x] 11.10 Wire the runs public API
     - Export `Condition`, `RunConfig`, `RunStatus`, `CostEstimate`, `RunManifest`, `GroupTable`, `RunResult`, `UnitRecord`, `GroupItem`, `GroupData`, `EstimateOutcome`, `execute_run`, `estimate_run`, `load_run`, `list_runs`, `split_groups`, `RunRefusedError`, `RefusedRunLoadError`, `RunNotFoundError` in `__init__.py` `__all__`
     - _Requirements: 20.9, 23.1, 26.1_
 
-  - [~] 11.11 Implement the CLI
+  - [x] 11.11 Implement the CLI
     - Create `src/eval_skeleton/modules/runs/cli.py` with `main(argv)` and `--config`, `--dry-run N`, `--estimate-only`; exit codes 0 (completed or estimate within cap), 1 (invalid config or other error), 2 (refusal, or an estimate-only run that would be refused), 3 (`stopped_cost_cap`), 4 (missing `OPENROUTER_API_KEY` with provider `openrouter`)
     - A refused real run prints the reason and the Refused_Manifest path and no result path; `--estimate-only` writes nothing and prints the estimate, the cap and the "would be refused" statement when it applies; `--estimate-only --dry-run N` estimates the first N tasks; no key or network is needed with provider `fake`; no Scoring_Function and no Rate
     - Add a `__main__` guard so `python -m eval_skeleton.modules.runs.cli` runs; add no `[project.scripts]` entry
     - _Requirements: 17.1, 21.1, 21.2, 21.3, 21.4, 21.5, 21.6, 21.7, 21.8, 21.9, 21.10, 21.11, 21.12, 21.13, 21.14, 21.15, 25.3_
 
-  - [~] 11.12 Create example fixtures and shared test helpers
+  - [x] 11.12 Create example fixtures and shared test helpers
     - Under `src/eval_skeleton/modules/runs/tests/fixtures/` add `tasks.yaml` (at least 4 tasks with distinctive ids), `rubric.yaml` (at least 3 labels and 1 flag), `system_prompt.txt` and `run_config.yaml` (two candidates and a judge from different families with distinctive ids, two conditions, k of 3, `provider: fake`, a `fake_provider` block with prices for all three models and `reports_cost` true for one candidate only)
     - Add `tests/conftest.py` with a temporary workspace fixture (cache and output directories), a recording FakeProvider that tracks call counts and peak simultaneous calls, and a helper that loads the example config
     - _Requirements: 24.1, 24.4, 24.8_
@@ -324,7 +324,7 @@ Each module keeps this layout: implementation under `core/`, public API in `__in
     - Add examples for defaults, `max_concurrency` values 0, -1, 2.5, `true` and "8" rejected and a valid value accepted, and invalid `max_tokens`, `judge_max_tokens`, `temperature`, `judge_temperature`
     - **Validates: Requirements 4.13, 15.2, 15.3, 15.8, 15.9, 15.10, 15.11, 15.12, 15.13, 15.14, 15.15, 15.16, 24.18, 24.28**
 
-  - [~] 11.14 Write property test for family resolution
+  - [x] 11.14 Write property test for family resolution
     - Create `tests/test_family.py`
     - **Property 16: Family resolution and conflict detection**
     - Add examples called directly and through the run: no slash and no override, override on the judge, override on a candidate, case-different match, same-family refusal, different-family acceptance
@@ -380,7 +380,7 @@ Each module keeps this layout: implementation under `core/`, public API in `__in
     - Add an example that compares Run_Results for `max_concurrency` 1, 2 and 8
     - **Validates: Requirements 18.10, 18.12, 18.13, 24.16, 24.17**
 
-  - [~] 11.22 Write property tests for the cost cap
+  - [x] 11.22 Write property tests for the cost cap
     - Create `tests/test_cost_cap.py` with a `partially_cached_capped_configs()` strategy
     - **Property 40: Cost estimate is a true upper bound**
     - **Property 41: Cost cap overshoot is bounded**
@@ -402,20 +402,20 @@ Each module keeps this layout: implementation under `core/`, public API in `__in
     - Cover a successful run (exit 0 and the printed fields), a refused real run (reason printed, exit 2, Refused_Manifest in `refused/`, no Run_Result), `stopped_cost_cap` (exit 3, distinct from 2), `--estimate-only` above the cap (exit 2, no new file), within the cap (exit 0, no provider call, no file), with a same-family judge (exit 2, no file), `--dry-run`, an invalid config and a missing key with provider `openrouter`
     - _Requirements: 21.1, 21.3, 21.4, 21.5, 21.6, 21.7, 21.10, 21.11, 21.12, 21.13, 21.14, 24.14, 24.23, 24.24_
 
-- [~] 12. Checkpoint - runs
+- [x] 12. Checkpoint - runs
   - Ensure `uv run ruff check .`, `uv run ruff format --check .`, `uv run pytest -q` and `uv run lint-imports` pass, ask the user if questions arise.
 
-- [ ] 13. End-to-end tests, logging tests and documentation
-  - [~] 13.1 Create the calibration fixture
+- [x] 13. End-to-end tests, logging tests and documentation
+  - [x] 13.1 Create the calibration fixture
     - Write a small script (not shipped) that runs the example config with FakeProvider and computes Response_IDs with `compute_response_id`, then write `src/eval_skeleton/modules/analysis/tests/fixtures/calibration.jsonl` with at least 8 items whose ids match Responses of the example run and one id that matches none; include both agreeing and disagreeing human labels
     - _Requirements: 24.2_
 
-  - [~] 13.2 Complete `docs/decisions.md`, `.env.example` and dependency checks
+  - [x] 13.2 Complete `docs/decisions.md`, `.env.example` and dependency checks
     - Append every remaining one-sentence entry listed under "docs/decisions.md content" in the design (token estimate and price rules, Reported_Cost fallback, content hashes, `refused/` folder, estimate-only, shared semaphore, `is_cached`, FakeProvider seeding, cost cap on paid calls only, provider settings, judgement cache key, grouping, Group_Tables, no Scoring_Function in `runs`, `split_groups`, Run_Result order records, canonical bootstrap order, analysis logging, family functions in `runs`)
     - Append to `.env.example` any new variable the code reads (none expected); confirm `.gitignore` ignores `.cache/` and does not ignore `apps/*/results`; regenerate `requirements.txt` only if `pyproject.toml` dependencies changed, and confirm `apps/` is untouched with `git status`
     - _Requirements: 22.2, 23.9, 25.5, 25.8, 25.9, 25.10, 25.11, 25.12, 25.13_
 
-  - [~] 13.3 Write the end-to-end test
+  - [x] 13.3 Write the end-to-end test
     - Create `src/eval_skeleton/modules/runs/tests/test_pipeline_e2e.py`: run the CLI with FakeProvider on the example files in a temporary directory (two candidates, two conditions, k of 3), check the written JSON, and use `tmp_path` for `.cache/` and the output directory
     - Cover judge agreement and disagreement with the calibration fixture through `agreement_report`, and an estimate below and above the cap
     - _Requirements: 24.3, 24.4, 24.5, 24.6, 24.8_
@@ -434,7 +434,7 @@ Each module keeps this layout: implementation under `core/`, public API in `__in
     - Create `runs/tests/test_independence.py` with **Property 54: Candidate identity never reaches the judge**, using a recording provider and two candidates that return identical text
     - **Validates: Requirements 8.3, 10.2, 18.7, 22.15, 22.16, 22.17, 24.37**
 
-- [~] 14. Final checkpoint - full quality gates
+- [x] 14. Final checkpoint - full quality gates
   - Ensure `uv run ruff check .`, `uv run ruff format --check .`, `uv run pytest -q` and `uv run lint-imports` pass with the smoke test unchanged, ask the user if questions arise.
 
 ## Notes
