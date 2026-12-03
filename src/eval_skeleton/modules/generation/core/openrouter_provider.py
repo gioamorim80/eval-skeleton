@@ -114,12 +114,15 @@ class OpenRouterProvider:
         """
         # generate() rebinds the id to the call's own; the context's id is the best value here.
         response_id = (log_ctx.response_id if log_ctx else None) or ""
-        payload = {
+        payload: dict[str, Any] = {
             "model": model_id,
             "messages": messages,
             "temperature": params.temperature,
             "max_tokens": params.max_tokens,
         }
+        # Omitted when unset so the provider default applies and unset requests stay unchanged.
+        if params.reasoning_effort is not None:
+            payload["reasoning"] = {"effort": params.reasoning_effort}
         start = time.perf_counter()
         try:
             client = self._get_client()

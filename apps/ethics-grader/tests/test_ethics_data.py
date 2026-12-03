@@ -55,6 +55,17 @@ def test_rubric_labels_and_flags():
 
 def test_run_config_is_valid_and_paths_resolve_from_repo_root():
     config = RunConfig.model_validate(yaml.safe_load((DATA / "run_config.yaml").read_text()))
+    assert config.candidate_model_ids == [
+        "anthropic/claude-sonnet-5.5",
+        "openai/gpt-6.2-sol",
+        "qwen/qwen3.8-max-0902",
+    ]
+    assert config.judge_model_id == "google/gemini-3.8-flash"
+    assert config.reasoning_effort == "low"
+    assert config.judge_reasoning_effort == "low"
+    assert config.max_tokens == 2048
+    assert config.judge_max_tokens == 1024
+    assert config.max_concurrency == 4
     assert config.max_cost_usd == 35
     assert [c.name for c in config.conditions] == ["baseline", "constitution"]
     assert (ROOT / config.taskset_path).is_file()

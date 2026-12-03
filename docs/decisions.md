@@ -34,3 +34,4 @@
 - Work-table and Decisions entries have no ids in the constitution, so tasks tag them `WORK.<trade>` and `DEC.<entry>` slugs next to the constitution's own ids.
 - Human labels match a run by `response_id`, which is stable across runs while response text is not, so labels are valid only for the run they were made on (the labeling page samples from one run, seeded by its run id).
 - Live runs use a $1 cost cap, set in the app, instead of the saved run's $35, because a visitor-triggered run should be cheap.
+- Reasoning effort is part of both cache keys and the manifest, so a response cached or recorded at one effort is never taken for another, and it ships without a flag because leaving it unset keeps today's behaviour.

@@ -237,6 +237,8 @@ def _show_manifest(result: RunResult) -> None:
             "temperature": m.temperature,
             "max_tokens": m.max_tokens,
             "judge_temperature": m.judge_temperature,
+            "reasoning_effort": m.reasoning_effort,
+            "judge_reasoning_effort": m.judge_reasoning_effort,
             "task_set_hash": m.taskset_hash,
             "rubric_hash": m.rubric_hash,
         },

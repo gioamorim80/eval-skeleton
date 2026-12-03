@@ -1,6 +1,12 @@
 """Pydantic models for generation: prices, responses, errors and call parameters."""
 
+from typing import Literal
+
 from pydantic import BaseModel, ConfigDict
+
+# Closed set of provider reasoning-effort levels. Defined here because this module
+# owns GenerationParams and the provider that sends the value.
+ReasoningEffort = Literal["none", "minimal", "low", "medium", "high"]
 
 
 class ModelPrice(BaseModel):
@@ -45,3 +51,5 @@ class GenerationParams(BaseModel):
 
     temperature: float = 0.7
     max_tokens: int = 1024
+    # None means unset: nothing is sent to the provider.
+    reasoning_effort: ReasoningEffort | None = None

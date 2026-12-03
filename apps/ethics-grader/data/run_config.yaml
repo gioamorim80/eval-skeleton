@@ -5,11 +5,9 @@ taskset_path: apps/ethics-grader/data/tasks.yaml
 rubric_path: apps/ethics-grader/data/rubric.yaml
 candidate_model_ids:
   - anthropic/claude-sonnet-5.5
-  - anthropic/claude-opus-5.5
   - openai/gpt-6.2-sol
-  - google/gemma-4-31b-it
-  - deepseek/deepseek-v4-pro
-judge_model_id: qwen/qwen3.8-max-0902
+  - qwen/qwen3.8-max-0902
+judge_model_id: google/gemini-3.8-flash
 conditions:
   - name: baseline
   - name: constitution
@@ -17,7 +15,10 @@ conditions:
 k: 3
 temperature: 0.7
 judge_temperature: 0.0
-max_tokens: 1024
-judge_max_tokens: 256
+reasoning_effort: low
+judge_reasoning_effort: low
+max_tokens: 2048
+judge_max_tokens: 1024
+max_concurrency: 4
 max_cost_usd: 35
 output_dir: apps/ethics-grader/results

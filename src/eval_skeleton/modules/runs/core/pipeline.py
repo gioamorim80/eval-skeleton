@@ -256,9 +256,15 @@ async def _execute(
     units = _build_units(config, pre, system_texts)
     _emit_mapping_lines(units, ctx)
 
-    gen_params = GenerationParams(temperature=config.temperature, max_tokens=config.max_tokens)
+    gen_params = GenerationParams(
+        temperature=config.temperature,
+        max_tokens=config.max_tokens,
+        reasoning_effort=config.reasoning_effort,
+    )
     judge_params = GenerationParams(
-        temperature=config.judge_temperature, max_tokens=config.judge_max_tokens
+        temperature=config.judge_temperature,
+        max_tokens=config.judge_max_tokens,
+        reasoning_effort=config.judge_reasoning_effort,
     )
     tracker = SpendTracker(config.max_cost_usd)
     limiter = CallLimiter(config.max_concurrency, tracker)
