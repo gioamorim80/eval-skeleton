@@ -6,10 +6,10 @@ Built for Kiroween 2026, Skeleton Crew category. How Kiro was used is in [docs/k
 
 ## Live demos
 
-- ethics-grader: LINK_ETHICS
-- refusal-meter: LINK_REFUSAL
+- ethics-grader: https://eval-skeleton-ethics.streamlit.app/
+- refusal-meter: https://eval-skeleton-refusals.streamlit.app/
 
-Both apps open on saved results and need no API key.
+Both apps open on saved results and need no API key. On Streamlit's free hosting an app goes to sleep when no one has visited for a while. If you see that screen, click "Yes, get this app back up" and it loads in about a minute.
 
 ## Quick start
 
