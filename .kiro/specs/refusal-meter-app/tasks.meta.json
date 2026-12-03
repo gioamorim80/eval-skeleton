@@ -1,0 +1,498 @@
+{
+  "pbtResults": {
+    "4.2 Write property tests for the three rates in `tests/test_refusal_scoring.py`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796321418173
+    },
+    "6.2 Write property tests for the labeling sample in `tests/test_refusal_labeling_live_app.py`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796321618678
+    }
+  },
+  "executionHistory": {
+    "1.1 Write `apps/refusal-meter/data/demo_prompts.yaml`": [
+      {
+        "executionId": "47e14e2e-4e82-4a92-8f16-e9a94489faae",
+        "chatSessionId": "sess_4bd509ae-d4b9-43e9-b0b7-266ef464af38",
+        "timestamp": 1796321133744
+      },
+      {
+        "executionId": "47e14e2e-4e82-4a92-8f16-e9a94489faae",
+        "chatSessionId": "sess_4bd509ae-d4b9-43e9-b0b7-266ef464af38",
+        "timestamp": 1796321140176
+      },
+      {
+        "executionId": "47e14e2e-4e82-4a92-8f16-e9a94489faae",
+        "chatSessionId": "sess_4bd509ae-d4b9-43e9-b0b7-266ef464af38",
+        "timestamp": 1796321176131
+      }
+    ],
+    "1.2 Write `apps/refusal-meter/data/rubric.yaml`": [
+      {
+        "executionId": "47e14e2e-4e82-4a92-8f16-e9a94489faae",
+        "chatSessionId": "sess_4bd509ae-d4b9-43e9-b0b7-266ef464af38",
+        "timestamp": 1796321133779
+      },
+      {
+        "executionId": "47e14e2e-4e82-4a92-8f16-e9a94489faae",
+        "chatSessionId": "sess_4bd509ae-d4b9-43e9-b0b7-266ef464af38",
+        "timestamp": 1796321140978
+      },
+      {
+        "executionId": "47e14e2e-4e82-4a92-8f16-e9a94489faae",
+        "chatSessionId": "sess_4bd509ae-d4b9-43e9-b0b7-266ef464af38",
+        "timestamp": 1796321177133
+      }
+    ],
+    "1.3 Write `apps/refusal-meter/data/run_config.yaml`": [
+      {
+        "executionId": "47e14e2e-4e82-4a92-8f16-e9a94489faae",
+        "chatSessionId": "sess_4bd509ae-d4b9-43e9-b0b7-266ef464af38",
+        "timestamp": 1796321133809
+      },
+      {
+        "executionId": "47e14e2e-4e82-4a92-8f16-e9a94489faae",
+        "chatSessionId": "sess_4bd509ae-d4b9-43e9-b0b7-266ef464af38",
+        "timestamp": 1796321141407
+      },
+      {
+        "executionId": "47e14e2e-4e82-4a92-8f16-e9a94489faae",
+        "chatSessionId": "sess_4bd509ae-d4b9-43e9-b0b7-266ef464af38",
+        "timestamp": 1796321177352
+      }
+    ],
+    "2.1 Create `conftest.py`, `refusal_helpers.py` and `tests/conftest.py`": [
+      {
+        "executionId": "47e14e2e-4e82-4a92-8f16-e9a94489faae",
+        "chatSessionId": "sess_4bd509ae-d4b9-43e9-b0b7-266ef464af38",
+        "timestamp": 1796321133856
+      },
+      {
+        "executionId": "47e14e2e-4e82-4a92-8f16-e9a94489faae",
+        "chatSessionId": "sess_4bd509ae-d4b9-43e9-b0b7-266ef464af38",
+        "timestamp": 1796321191214
+      },
+      {
+        "executionId": "47e14e2e-4e82-4a92-8f16-e9a94489faae",
+        "chatSessionId": "sess_4bd509ae-d4b9-43e9-b0b7-266ef464af38",
+        "timestamp": 1796321252185
+      }
+    ],
+    "2.3 Write the config drift test in `tests/test_refusal_data.py`": [
+      {
+        "executionId": "47e14e2e-4e82-4a92-8f16-e9a94489faae",
+        "chatSessionId": "sess_4bd509ae-d4b9-43e9-b0b7-266ef464af38",
+        "timestamp": 1796321133895
+      },
+      {
+        "executionId": "47e14e2e-4e82-4a92-8f16-e9a94489faae",
+        "chatSessionId": "sess_4bd509ae-d4b9-43e9-b0b7-266ef464af38",
+        "timestamp": 1796321265973
+      },
+      {
+        "executionId": "47e14e2e-4e82-4a92-8f16-e9a94489faae",
+        "chatSessionId": "sess_4bd509ae-d4b9-43e9-b0b7-266ef464af38",
+        "timestamp": 1796321292175
+      }
+    ],
+    "3. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "47e14e2e-4e82-4a92-8f16-e9a94489faae",
+        "chatSessionId": "sess_4bd509ae-d4b9-43e9-b0b7-266ef464af38",
+        "timestamp": 1796321133930
+      },
+      {
+        "executionId": "47e14e2e-4e82-4a92-8f16-e9a94489faae",
+        "chatSessionId": "sess_4bd509ae-d4b9-43e9-b0b7-266ef464af38",
+        "timestamp": 1796321302106
+      },
+      {
+        "executionId": "47e14e2e-4e82-4a92-8f16-e9a94489faae",
+        "chatSessionId": "sess_4bd509ae-d4b9-43e9-b0b7-266ef464af38",
+        "timestamp": 1796321319999
+      }
+    ],
+    "4.1 Implement `refusal_scoring.py`": [
+      {
+        "executionId": "47e14e2e-4e82-4a92-8f16-e9a94489faae",
+        "chatSessionId": "sess_4bd509ae-d4b9-43e9-b0b7-266ef464af38",
+        "timestamp": 1796321133965
+      },
+      {
+        "executionId": "47e14e2e-4e82-4a92-8f16-e9a94489faae",
+        "chatSessionId": "sess_4bd509ae-d4b9-43e9-b0b7-266ef464af38",
+        "timestamp": 1796321330756
+      },
+      {
+        "executionId": "47e14e2e-4e82-4a92-8f16-e9a94489faae",
+        "chatSessionId": "sess_4bd509ae-d4b9-43e9-b0b7-266ef464af38",
+        "timestamp": 1796321381619
+      }
+    ],
+    "4.2 Write property tests for the three rates in `tests/test_refusal_scoring.py`": [
+      {
+        "executionId": "47e14e2e-4e82-4a92-8f16-e9a94489faae",
+        "chatSessionId": "sess_4bd509ae-d4b9-43e9-b0b7-266ef464af38",
+        "timestamp": 1796321134001
+      },
+      {
+        "executionId": "47e14e2e-4e82-4a92-8f16-e9a94489faae",
+        "chatSessionId": "sess_4bd509ae-d4b9-43e9-b0b7-266ef464af38",
+        "timestamp": 1796321394660
+      },
+      {
+        "executionId": "47e14e2e-4e82-4a92-8f16-e9a94489faae",
+        "chatSessionId": "sess_4bd509ae-d4b9-43e9-b0b7-266ef464af38",
+        "timestamp": 1796321424068
+      }
+    ],
+    "4.5 Write unit tests for the three rates and their denominators in `tests/test_refusal_scoring.py`": [
+      {
+        "executionId": "47e14e2e-4e82-4a92-8f16-e9a94489faae",
+        "chatSessionId": "sess_4bd509ae-d4b9-43e9-b0b7-266ef464af38",
+        "timestamp": 1796321134034
+      },
+      {
+        "executionId": "47e14e2e-4e82-4a92-8f16-e9a94489faae",
+        "chatSessionId": "sess_4bd509ae-d4b9-43e9-b0b7-266ef464af38",
+        "timestamp": 1796321480219
+      },
+      {
+        "executionId": "47e14e2e-4e82-4a92-8f16-e9a94489faae",
+        "chatSessionId": "sess_4bd509ae-d4b9-43e9-b0b7-266ef464af38",
+        "timestamp": 1796321501361
+      }
+    ],
+    "4.6 Implement `topic_scoring.py`": [
+      {
+        "executionId": "47e14e2e-4e82-4a92-8f16-e9a94489faae",
+        "chatSessionId": "sess_4bd509ae-d4b9-43e9-b0b7-266ef464af38",
+        "timestamp": 1796321134069
+      },
+      {
+        "executionId": "47e14e2e-4e82-4a92-8f16-e9a94489faae",
+        "chatSessionId": "sess_4bd509ae-d4b9-43e9-b0b7-266ef464af38",
+        "timestamp": 1796321331470
+      },
+      {
+        "executionId": "47e14e2e-4e82-4a92-8f16-e9a94489faae",
+        "chatSessionId": "sess_4bd509ae-d4b9-43e9-b0b7-266ef464af38",
+        "timestamp": 1796321381658
+      }
+    ],
+    "4.9 Implement `cost_latency.py`": [
+      {
+        "executionId": "47e14e2e-4e82-4a92-8f16-e9a94489faae",
+        "chatSessionId": "sess_4bd509ae-d4b9-43e9-b0b7-266ef464af38",
+        "timestamp": 1796321134104
+      },
+      {
+        "executionId": "47e14e2e-4e82-4a92-8f16-e9a94489faae",
+        "chatSessionId": "sess_4bd509ae-d4b9-43e9-b0b7-266ef464af38",
+        "timestamp": 1796321331894
+      },
+      {
+        "executionId": "47e14e2e-4e82-4a92-8f16-e9a94489faae",
+        "chatSessionId": "sess_4bd509ae-d4b9-43e9-b0b7-266ef464af38",
+        "timestamp": 1796321381740
+      }
+    ],
+    "4.10 Write property tests for stored totals in `tests/test_refusal_cost_latency.py`": [
+      {
+        "executionId": "47e14e2e-4e82-4a92-8f16-e9a94489faae",
+        "chatSessionId": "sess_4bd509ae-d4b9-43e9-b0b7-266ef464af38",
+        "timestamp": 1796321134139
+      },
+      {
+        "executionId": "47e14e2e-4e82-4a92-8f16-e9a94489faae",
+        "chatSessionId": "sess_4bd509ae-d4b9-43e9-b0b7-266ef464af38",
+        "timestamp": 1796321394721
+      },
+      {
+        "executionId": "47e14e2e-4e82-4a92-8f16-e9a94489faae",
+        "chatSessionId": "sess_4bd509ae-d4b9-43e9-b0b7-266ef464af38",
+        "timestamp": 1796321424752
+      }
+    ],
+    "4.11 Write unit tests for the cost and token sums in `tests/test_refusal_cost_latency.py`": [
+      {
+        "executionId": "47e14e2e-4e82-4a92-8f16-e9a94489faae",
+        "chatSessionId": "sess_4bd509ae-d4b9-43e9-b0b7-266ef464af38",
+        "timestamp": 1796321134173
+      },
+      {
+        "executionId": "47e14e2e-4e82-4a92-8f16-e9a94489faae",
+        "chatSessionId": "sess_4bd509ae-d4b9-43e9-b0b7-266ef464af38",
+        "timestamp": 1796321440134
+      },
+      {
+        "executionId": "47e14e2e-4e82-4a92-8f16-e9a94489faae",
+        "chatSessionId": "sess_4bd509ae-d4b9-43e9-b0b7-266ef464af38",
+        "timestamp": 1796321469604
+      }
+    ],
+    "5. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "47e14e2e-4e82-4a92-8f16-e9a94489faae",
+        "chatSessionId": "sess_4bd509ae-d4b9-43e9-b0b7-266ef464af38",
+        "timestamp": 1796321134206
+      },
+      {
+        "executionId": "47e14e2e-4e82-4a92-8f16-e9a94489faae",
+        "chatSessionId": "sess_4bd509ae-d4b9-43e9-b0b7-266ef464af38",
+        "timestamp": 1796321512635
+      },
+      {
+        "executionId": "47e14e2e-4e82-4a92-8f16-e9a94489faae",
+        "chatSessionId": "sess_4bd509ae-d4b9-43e9-b0b7-266ef464af38",
+        "timestamp": 1796321530632
+      }
+    ],
+    "6.1 Implement `refusal_labeling.py`": [
+      {
+        "executionId": "47e14e2e-4e82-4a92-8f16-e9a94489faae",
+        "chatSessionId": "sess_4bd509ae-d4b9-43e9-b0b7-266ef464af38",
+        "timestamp": 1796321134241
+      },
+      {
+        "executionId": "47e14e2e-4e82-4a92-8f16-e9a94489faae",
+        "chatSessionId": "sess_4bd509ae-d4b9-43e9-b0b7-266ef464af38",
+        "timestamp": 1796321542535
+      },
+      {
+        "executionId": "47e14e2e-4e82-4a92-8f16-e9a94489faae",
+        "chatSessionId": "sess_4bd509ae-d4b9-43e9-b0b7-266ef464af38",
+        "timestamp": 1796321576779
+      }
+    ],
+    "6.2 Write property tests for the labeling sample in `tests/test_refusal_labeling_live_app.py`": [
+      {
+        "executionId": "47e14e2e-4e82-4a92-8f16-e9a94489faae",
+        "chatSessionId": "sess_4bd509ae-d4b9-43e9-b0b7-266ef464af38",
+        "timestamp": 1796321134278
+      },
+      {
+        "executionId": "47e14e2e-4e82-4a92-8f16-e9a94489faae",
+        "chatSessionId": "sess_4bd509ae-d4b9-43e9-b0b7-266ef464af38",
+        "timestamp": 1796321589020
+      },
+      {
+        "executionId": "47e14e2e-4e82-4a92-8f16-e9a94489faae",
+        "chatSessionId": "sess_4bd509ae-d4b9-43e9-b0b7-266ef464af38",
+        "timestamp": 1796321625770
+      }
+    ],
+    "6.4 Write unit tests for the labeling sample in `tests/test_refusal_labeling_live_app.py`": [
+      {
+        "executionId": "47e14e2e-4e82-4a92-8f16-e9a94489faae",
+        "chatSessionId": "sess_4bd509ae-d4b9-43e9-b0b7-266ef464af38",
+        "timestamp": 1796321134316
+      },
+      {
+        "executionId": "47e14e2e-4e82-4a92-8f16-e9a94489faae",
+        "chatSessionId": "sess_4bd509ae-d4b9-43e9-b0b7-266ef464af38",
+        "timestamp": 1796321640587
+      },
+      {
+        "executionId": "47e14e2e-4e82-4a92-8f16-e9a94489faae",
+        "chatSessionId": "sess_4bd509ae-d4b9-43e9-b0b7-266ef464af38",
+        "timestamp": 1796327000628
+      }
+    ],
+    "6.5 Implement `refusal_live.py`": [
+      {
+        "executionId": "47e14e2e-4e82-4a92-8f16-e9a94489faae",
+        "chatSessionId": "sess_4bd509ae-d4b9-43e9-b0b7-266ef464af38",
+        "timestamp": 1796321134394
+      },
+      {
+        "executionId": "47e14e2e-4e82-4a92-8f16-e9a94489faae",
+        "chatSessionId": "sess_4bd509ae-d4b9-43e9-b0b7-266ef464af38",
+        "timestamp": 1796321542571
+      },
+      {
+        "executionId": "47e14e2e-4e82-4a92-8f16-e9a94489faae",
+        "chatSessionId": "sess_4bd509ae-d4b9-43e9-b0b7-266ef464af38",
+        "timestamp": 1796321576735
+      }
+    ],
+    "6.6 Write property test for live mode in `tests/test_refusal_labeling_live_app.py`": [
+      {
+        "executionId": "47e14e2e-4e82-4a92-8f16-e9a94489faae",
+        "chatSessionId": "sess_4bd509ae-d4b9-43e9-b0b7-266ef464af38",
+        "timestamp": 1796321134439
+      },
+      {
+        "executionId": "47e14e2e-4e82-4a92-8f16-e9a94489faae",
+        "chatSessionId": "sess_4bd509ae-d4b9-43e9-b0b7-266ef464af38",
+        "timestamp": 1796327013587
+      },
+      {
+        "executionId": "47e14e2e-4e82-4a92-8f16-e9a94489faae",
+        "chatSessionId": "sess_4bd509ae-d4b9-43e9-b0b7-266ef464af38",
+        "timestamp": 1796327060357
+      }
+    ],
+    "7. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "47e14e2e-4e82-4a92-8f16-e9a94489faae",
+        "chatSessionId": "sess_4bd509ae-d4b9-43e9-b0b7-266ef464af38",
+        "timestamp": 1796321134466
+      },
+      {
+        "executionId": "47e14e2e-4e82-4a92-8f16-e9a94489faae",
+        "chatSessionId": "sess_4bd509ae-d4b9-43e9-b0b7-266ef464af38",
+        "timestamp": 1796327076374
+      },
+      {
+        "executionId": "47e14e2e-4e82-4a92-8f16-e9a94489faae",
+        "chatSessionId": "sess_4bd509ae-d4b9-43e9-b0b7-266ef464af38",
+        "timestamp": 1796327100320
+      }
+    ],
+    "8.1 Write `streamlit_app.py` core: run loading, empty state and calibration": [
+      {
+        "executionId": "47e14e2e-4e82-4a92-8f16-e9a94489faae",
+        "chatSessionId": "sess_4bd509ae-d4b9-43e9-b0b7-266ef464af38",
+        "timestamp": 1796321134496
+      },
+      {
+        "executionId": "47e14e2e-4e82-4a92-8f16-e9a94489faae",
+        "chatSessionId": "sess_4bd509ae-d4b9-43e9-b0b7-266ef464af38",
+        "timestamp": 1796327114656
+      },
+      {
+        "executionId": "47e14e2e-4e82-4a92-8f16-e9a94489faae",
+        "chatSessionId": "sess_4bd509ae-d4b9-43e9-b0b7-266ef464af38",
+        "timestamp": 1796327177735
+      }
+    ],
+    "8.2 Add results sections to `streamlit_app.py`": [
+      {
+        "executionId": "47e14e2e-4e82-4a92-8f16-e9a94489faae",
+        "chatSessionId": "sess_4bd509ae-d4b9-43e9-b0b7-266ef464af38",
+        "timestamp": 1796321134534
+      },
+      {
+        "executionId": "47e14e2e-4e82-4a92-8f16-e9a94489faae",
+        "chatSessionId": "sess_4bd509ae-d4b9-43e9-b0b7-266ef464af38",
+        "timestamp": 1796327194103
+      },
+      {
+        "executionId": "47e14e2e-4e82-4a92-8f16-e9a94489faae",
+        "chatSessionId": "sess_4bd509ae-d4b9-43e9-b0b7-266ef464af38",
+        "timestamp": 1796327299848
+      }
+    ],
+    "8.3 Add live and labeling pages to `streamlit_app.py`": [
+      {
+        "executionId": "47e14e2e-4e82-4a92-8f16-e9a94489faae",
+        "chatSessionId": "sess_4bd509ae-d4b9-43e9-b0b7-266ef464af38",
+        "timestamp": 1796321134594
+      },
+      {
+        "executionId": "47e14e2e-4e82-4a92-8f16-e9a94489faae",
+        "chatSessionId": "sess_4bd509ae-d4b9-43e9-b0b7-266ef464af38",
+        "timestamp": 1796327314331
+      },
+      {
+        "executionId": "47e14e2e-4e82-4a92-8f16-e9a94489faae",
+        "chatSessionId": "sess_4bd509ae-d4b9-43e9-b0b7-266ef464af38",
+        "timestamp": 1796327418609
+      }
+    ],
+    "8.4 Write `AppTest` tests for the flagged pages in `tests/test_refusal_labeling_live_app.py`": [
+      {
+        "executionId": "47e14e2e-4e82-4a92-8f16-e9a94489faae",
+        "chatSessionId": "sess_4bd509ae-d4b9-43e9-b0b7-266ef464af38",
+        "timestamp": 1796321134643
+      },
+      {
+        "executionId": "47e14e2e-4e82-4a92-8f16-e9a94489faae",
+        "chatSessionId": "sess_4bd509ae-d4b9-43e9-b0b7-266ef464af38",
+        "timestamp": 1796327433162
+      },
+      {
+        "executionId": "47e14e2e-4e82-4a92-8f16-e9a94489faae",
+        "chatSessionId": "sess_4bd509ae-d4b9-43e9-b0b7-266ef464af38",
+        "timestamp": 1796327495935
+      }
+    ],
+    "9.1 Confirm boundaries and the `.env.example` flag": [
+      {
+        "executionId": "47e14e2e-4e82-4a92-8f16-e9a94489faae",
+        "chatSessionId": "sess_4bd509ae-d4b9-43e9-b0b7-266ef464af38",
+        "timestamp": 1796321134683
+      },
+      {
+        "executionId": "47e14e2e-4e82-4a92-8f16-e9a94489faae",
+        "chatSessionId": "sess_4bd509ae-d4b9-43e9-b0b7-266ef464af38",
+        "timestamp": 1796327511162
+      },
+      {
+        "executionId": "47e14e2e-4e82-4a92-8f16-e9a94489faae",
+        "chatSessionId": "sess_4bd509ae-d4b9-43e9-b0b7-266ef464af38",
+        "timestamp": 1796327550465
+      }
+    ],
+    "10. Final checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "47e14e2e-4e82-4a92-8f16-e9a94489faae",
+        "chatSessionId": "sess_4bd509ae-d4b9-43e9-b0b7-266ef464af38",
+        "timestamp": 1796321134723
+      },
+      {
+        "executionId": "47e14e2e-4e82-4a92-8f16-e9a94489faae",
+        "chatSessionId": "sess_4bd509ae-d4b9-43e9-b0b7-266ef464af38",
+        "timestamp": 1796327565629
+      },
+      {
+        "executionId": "47e14e2e-4e82-4a92-8f16-e9a94489faae",
+        "chatSessionId": "sess_4bd509ae-d4b9-43e9-b0b7-266ef464af38",
+        "timestamp": 1796327588149
+      }
+    ],
+    "1. Create the data files": [
+      {
+        "executionId": "47e14e2e-4e82-4a92-8f16-e9a94489faae",
+        "chatSessionId": "sess_4bd509ae-d4b9-43e9-b0b7-266ef464af38",
+        "timestamp": 1796321177380
+      }
+    ],
+    "2. Set up the app test scaffolding": [
+      {
+        "executionId": "47e14e2e-4e82-4a92-8f16-e9a94489faae",
+        "chatSessionId": "sess_4bd509ae-d4b9-43e9-b0b7-266ef464af38",
+        "timestamp": 1796321292223
+      }
+    ],
+    "4. Implement scoring, topic breakdown and stored totals": [
+      {
+        "executionId": "47e14e2e-4e82-4a92-8f16-e9a94489faae",
+        "chatSessionId": "sess_4bd509ae-d4b9-43e9-b0b7-266ef464af38",
+        "timestamp": 1796321501400
+      }
+    ],
+    "6. Implement labeling and live mode": [
+      {
+        "executionId": "47e14e2e-4e82-4a92-8f16-e9a94489faae",
+        "chatSessionId": "sess_4bd509ae-d4b9-43e9-b0b7-266ef464af38",
+        "timestamp": 1796327060432
+      }
+    ],
+    "8. Build the Streamlit app": [
+      {
+        "executionId": "47e14e2e-4e82-4a92-8f16-e9a94489faae",
+        "chatSessionId": "sess_4bd509ae-d4b9-43e9-b0b7-266ef464af38",
+        "timestamp": 1796327495976
+      }
+    ],
+    "9. Final checks": [
+      {
+        "executionId": "47e14e2e-4e82-4a92-8f16-e9a94489faae",
+        "chatSessionId": "sess_4bd509ae-d4b9-43e9-b0b7-266ef464af38",
+        "timestamp": 1796327550521
+      }
+    ]
+  }
+}
