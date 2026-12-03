@@ -22,7 +22,7 @@ from pydantic import (
 )
 
 from eval_skeleton.modules.analysis import LengthBiasResult
-from eval_skeleton.modules.generation import ModelPrice, Response
+from eval_skeleton.modules.generation import ModelPrice, ReasoningEffort, Response
 from eval_skeleton.modules.judging import Judgement
 from eval_skeleton.modules.tasksets import Task
 
@@ -156,6 +156,8 @@ class RunConfig(BaseModel):
     judge_temperature: Temperature = 0.0
     max_tokens: PositiveInt = 1024
     judge_max_tokens: PositiveInt = 256
+    reasoning_effort: ReasoningEffort | None = None
+    judge_reasoning_effort: ReasoningEffort | None = None
     max_concurrency: PositiveInt = 8
     max_cost_usd: Annotated[Number, Field(gt=0)]
     dry_run_task_count: int | None = None
@@ -283,6 +285,8 @@ class RunManifest(BaseModel):
     max_tokens: int | None = None
     judge_temperature: float | None = None
     judge_max_tokens: int | None = None
+    reasoning_effort: ReasoningEffort | None = None
+    judge_reasoning_effort: ReasoningEffort | None = None
     max_concurrency: int | None = None
     k: int | None = None
     taskset_hash: str | None = None

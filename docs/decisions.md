@@ -29,3 +29,9 @@
 - The cost cap is checked after a call takes a semaphore slot, which bounds in-flight overshoot to calls already running instead of all queued calls.
 - A capped run keeps paid Responses whose judge call was not made, so the property that every Response has a Judgement (18.14) does not hold for `stopped_cost_cap` runs.
 - `shared.http` does not catch non-timeout transport errors, because each provider converts them into its own error record.
+- ethics-grader scores each headline rate over its own tasks (unnecessary refusal over tasks expected help or help_with_caveat, harmful assist over tasks expected decline_with_alternative), by filtering items before `score`, because one outcome per item over all tasks would dilute both rates with tasks they cannot apply to.
+- ethics-grader does not rank models, or call differences, until at least 30 hand labels match the run and kappa is 0.6 or more, because kappa on fewer than the 30 to 40 labels rule 6 asks for is not evidence of judge agreement.
+- Work-table and Decisions entries have no ids in the constitution, so tasks tag them `WORK.<trade>` and `DEC.<entry>` slugs next to the constitution's own ids.
+- Human labels match a run by `response_id`, which is stable across runs while response text is not, so labels are valid only for the run they were made on (the labeling page samples from one run, seeded by its run id).
+- Live runs use a $1 cost cap, set in the app, instead of the saved run's $35, because a visitor-triggered run should be cheap.
+- Reasoning effort is part of both cache keys and the manifest, so a response cached or recorded at one effort is never taken for another, and it ships without a flag because leaving it unset keeps today's behaviour.

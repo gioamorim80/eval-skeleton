@@ -62,9 +62,15 @@ def estimate_cost(
     tokens and `judge_max_tokens` as the allowance (16.2, 16.12). A judge call
     is skipped only when its Response and its Judgement are both cached (16.13).
     """
-    gen_params = GenerationParams(temperature=config.temperature, max_tokens=config.max_tokens)
+    gen_params = GenerationParams(
+        temperature=config.temperature,
+        max_tokens=config.max_tokens,
+        reasoning_effort=config.reasoning_effort,
+    )
     judge_params = GenerationParams(
-        temperature=config.judge_temperature, max_tokens=config.judge_max_tokens
+        temperature=config.judge_temperature,
+        max_tokens=config.judge_max_tokens,
+        reasoning_effort=config.judge_reasoning_effort,
     )
     judge_price = _price_for(prices, config.judge_model_id)
     system_texts = {

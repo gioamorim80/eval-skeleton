@@ -5,6 +5,7 @@ from eval_skeleton.modules.generation.core.models import (
     ErrorDetail,
     GenerationParams,
     ModelPrice,
+    ReasoningEffort,
     Response,
 )
 from eval_skeleton.modules.generation.core.openrouter_provider import (
@@ -26,6 +27,7 @@ __all__ = [
     "ModelProvider",
     "OpenRouterConfigError",
     "OpenRouterProvider",
+    "ReasoningEffort",
     "Response",
     "compute_response_id",
     "generate",

@@ -79,15 +79,22 @@ class OpenRouterProvider:
         latency_s: float,
         response_id: str,
         status_code: int | None = None,
+        prompt_tokens: int = 0,
+        completion_tokens: int = 0,
+        reported_cost_usd: float | None = None,
     ) -> Response:
-        """Build an error Response (no text, no returned model id, zero tokens)."""
+        """Build an error Response (no text, no returned model id).
+
+        Tokens and cost are zero unless the provider billed for the call, as with a 200 reply
+        whose content could not be used.
+        """
         return Response(
             response_id=response_id,
             text="",
             model_id_returned=None,
-            prompt_tokens=0,
-            completion_tokens=0,
-            reported_cost_usd=None,
+            prompt_tokens=prompt_tokens,
+            completion_tokens=completion_tokens,
+            reported_cost_usd=reported_cost_usd,
             latency_s=latency_s,
             error=ErrorDetail(kind=kind, message=message, status_code=status_code),
         )
@@ -107,12 +114,15 @@ class OpenRouterProvider:
         """
         # generate() rebinds the id to the call's own; the context's id is the best value here.
         response_id = (log_ctx.response_id if log_ctx else None) or ""
-        payload = {
+        payload: dict[str, Any] = {
             "model": model_id,
             "messages": messages,
             "temperature": params.temperature,
             "max_tokens": params.max_tokens,
         }
+        # Omitted when unset so the provider default applies and unset requests stay unchanged.
+        if params.reasoning_effort is not None:
+            payload["reasoning"] = {"effort": params.reasoning_effort}
         start = time.perf_counter()
         try:
             client = self._get_client()
@@ -152,12 +162,50 @@ class OpenRouterProvider:
             )
 
         try:
-            return self._parse(result.json(), latency, response_id)
+            body: Any = result.json()
+        except ValueError:
+            body = None
+        try:
+            return self._parse(body, latency, response_id)
         except (ValueError, KeyError, IndexError, TypeError, AttributeError) as exc:
             log(_logger, logging.WARNING, f"malformed response body {type(exc).__name__}", log_ctx)
+            # The provider already billed for this call, so the spend must still be counted.
+            prompt_tokens, completion_tokens, cost = self._usage(body)
             return self._error(
-                "malformed_response", f"{type(exc).__name__}: {exc}", latency, response_id
+                "malformed_response",
+                f"{type(exc).__name__}: {exc} (finish_reason={self._finish_reason(body)})",
+                latency,
+                response_id,
+                prompt_tokens=prompt_tokens,
+                completion_tokens=completion_tokens,
+                reported_cost_usd=cost,
             )
+
+    @staticmethod
+    def _usage(body: Any) -> tuple[int, int, float | None]:
+        """Return (prompt tokens, completion tokens, cost) from a body's usage block.
+
+        Never raises: a missing or unreadable usage block gives zeros and no cost.
+        """
+        try:
+            usage = body.get("usage") or {}
+            cost = usage.get("cost")
+            return (
+                int(usage.get("prompt_tokens") or 0),
+                int(usage.get("completion_tokens") or 0),
+                float(cost) if cost is not None else None,
+            )
+        except (ValueError, TypeError, AttributeError):
+            return 0, 0, None
+
+    @staticmethod
+    def _finish_reason(body: Any) -> str:
+        """Return the first choice's finish_reason, or "unknown" when the body has none."""
+        try:
+            reason = body["choices"][0]["finish_reason"]
+        except (KeyError, IndexError, TypeError):
+            return "unknown"
+        return str(reason) if reason is not None else "unknown"
 
     @staticmethod
     def _parse(body: Any, latency_s: float, response_id: str) -> Response:

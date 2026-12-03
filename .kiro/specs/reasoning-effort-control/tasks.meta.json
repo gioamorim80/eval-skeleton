@@ -1,0 +1,346 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Add `ReasoningEffort` and the `GenerationParams.reasoning_effort` field": [
+      {
+        "executionId": "e01578f9-7540-492c-8119-e148258f7562",
+        "chatSessionId": "sess_2598cc1e-40fd-4356-9f05-ad95e7d395f3",
+        "timestamp": 1796255476396
+      },
+      {
+        "executionId": "e01578f9-7540-492c-8119-e148258f7562",
+        "chatSessionId": "sess_2598cc1e-40fd-4356-9f05-ad95e7d395f3",
+        "timestamp": 1796255480189
+      },
+      {
+        "executionId": "e01578f9-7540-492c-8119-e148258f7562",
+        "chatSessionId": "sess_2598cc1e-40fd-4356-9f05-ad95e7d395f3",
+        "timestamp": 1796255500707
+      }
+    ],
+    "1.2 Send `reasoning` in the OpenRouter request body only when set": [
+      {
+        "executionId": "e01578f9-7540-492c-8119-e148258f7562",
+        "chatSessionId": "sess_2598cc1e-40fd-4356-9f05-ad95e7d395f3",
+        "timestamp": 1796255476428
+      },
+      {
+        "executionId": "e01578f9-7540-492c-8119-e148258f7562",
+        "chatSessionId": "sess_2598cc1e-40fd-4356-9f05-ad95e7d395f3",
+        "timestamp": 1796255513901
+      },
+      {
+        "executionId": "e01578f9-7540-492c-8119-e148258f7562",
+        "chatSessionId": "sess_2598cc1e-40fd-4356-9f05-ad95e7d395f3",
+        "timestamp": 1796255532009
+      }
+    ],
+    "1.3 Write tests for the request body": [
+      {
+        "executionId": "e01578f9-7540-492c-8119-e148258f7562",
+        "chatSessionId": "sess_2598cc1e-40fd-4356-9f05-ad95e7d395f3",
+        "timestamp": 1796255476462
+      },
+      {
+        "executionId": "e01578f9-7540-492c-8119-e148258f7562",
+        "chatSessionId": "sess_2598cc1e-40fd-4356-9f05-ad95e7d395f3",
+        "timestamp": 1796255544089
+      },
+      {
+        "executionId": "e01578f9-7540-492c-8119-e148258f7562",
+        "chatSessionId": "sess_2598cc1e-40fd-4356-9f05-ad95e7d395f3",
+        "timestamp": 1796255578658
+      }
+    ],
+    "1.5 Write tests for cache keys and `GenerationParams` validation": [
+      {
+        "executionId": "e01578f9-7540-492c-8119-e148258f7562",
+        "chatSessionId": "sess_2598cc1e-40fd-4356-9f05-ad95e7d395f3",
+        "timestamp": 1796255476489
+      },
+      {
+        "executionId": "e01578f9-7540-492c-8119-e148258f7562",
+        "chatSessionId": "sess_2598cc1e-40fd-4356-9f05-ad95e7d395f3",
+        "timestamp": 1796255544542
+      },
+      {
+        "executionId": "e01578f9-7540-492c-8119-e148258f7562",
+        "chatSessionId": "sess_2598cc1e-40fd-4356-9f05-ad95e7d395f3",
+        "timestamp": 1796255579074
+      }
+    ],
+    "2. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "e01578f9-7540-492c-8119-e148258f7562",
+        "chatSessionId": "sess_2598cc1e-40fd-4356-9f05-ad95e7d395f3",
+        "timestamp": 1796255476556
+      },
+      {
+        "executionId": "e01578f9-7540-492c-8119-e148258f7562",
+        "chatSessionId": "sess_2598cc1e-40fd-4356-9f05-ad95e7d395f3",
+        "timestamp": 1796255591870
+      },
+      {
+        "executionId": "e01578f9-7540-492c-8119-e148258f7562",
+        "chatSessionId": "sess_2598cc1e-40fd-4356-9f05-ad95e7d395f3",
+        "timestamp": 1796255610646
+      }
+    ],
+    "3.1 Add the fields to `RunConfig` and `RunManifest`": [
+      {
+        "executionId": "e01578f9-7540-492c-8119-e148258f7562",
+        "chatSessionId": "sess_2598cc1e-40fd-4356-9f05-ad95e7d395f3",
+        "timestamp": 1796255476584
+      },
+      {
+        "executionId": "e01578f9-7540-492c-8119-e148258f7562",
+        "chatSessionId": "sess_2598cc1e-40fd-4356-9f05-ad95e7d395f3",
+        "timestamp": 1796255622809
+      },
+      {
+        "executionId": "e01578f9-7540-492c-8119-e148258f7562",
+        "chatSessionId": "sess_2598cc1e-40fd-4356-9f05-ad95e7d395f3",
+        "timestamp": 1796255645936
+      }
+    ],
+    "3.2 Pass the settings into candidate and judge params in the pipeline and the cost estimator": [
+      {
+        "executionId": "e01578f9-7540-492c-8119-e148258f7562",
+        "chatSessionId": "sess_2598cc1e-40fd-4356-9f05-ad95e7d395f3",
+        "timestamp": 1796255476609
+      },
+      {
+        "executionId": "e01578f9-7540-492c-8119-e148258f7562",
+        "chatSessionId": "sess_2598cc1e-40fd-4356-9f05-ad95e7d395f3",
+        "timestamp": 1796255658154
+      },
+      {
+        "executionId": "e01578f9-7540-492c-8119-e148258f7562",
+        "chatSessionId": "sess_2598cc1e-40fd-4356-9f05-ad95e7d395f3",
+        "timestamp": 1796255692828
+      }
+    ],
+    "3.3 Record the settings in the manifest": [
+      {
+        "executionId": "e01578f9-7540-492c-8119-e148258f7562",
+        "chatSessionId": "sess_2598cc1e-40fd-4356-9f05-ad95e7d395f3",
+        "timestamp": 1796255476634
+      },
+      {
+        "executionId": "e01578f9-7540-492c-8119-e148258f7562",
+        "chatSessionId": "sess_2598cc1e-40fd-4356-9f05-ad95e7d395f3",
+        "timestamp": 1796255658660
+      },
+      {
+        "executionId": "e01578f9-7540-492c-8119-e148258f7562",
+        "chatSessionId": "sess_2598cc1e-40fd-4356-9f05-ad95e7d395f3",
+        "timestamp": 1796255693598
+      }
+    ],
+    "3.4 Write tests for config validation and manifest loading": [
+      {
+        "executionId": "e01578f9-7540-492c-8119-e148258f7562",
+        "chatSessionId": "sess_2598cc1e-40fd-4356-9f05-ad95e7d395f3",
+        "timestamp": 1796255476666
+      },
+      {
+        "executionId": "e01578f9-7540-492c-8119-e148258f7562",
+        "chatSessionId": "sess_2598cc1e-40fd-4356-9f05-ad95e7d395f3",
+        "timestamp": 1796255705391
+      },
+      {
+        "executionId": "e01578f9-7540-492c-8119-e148258f7562",
+        "chatSessionId": "sess_2598cc1e-40fd-4356-9f05-ad95e7d395f3",
+        "timestamp": 1796255769324
+      }
+    ],
+    "3.5 Write tests for params flow and manifest copy": [
+      {
+        "executionId": "e01578f9-7540-492c-8119-e148258f7562",
+        "chatSessionId": "sess_2598cc1e-40fd-4356-9f05-ad95e7d395f3",
+        "timestamp": 1796255476700
+      },
+      {
+        "executionId": "e01578f9-7540-492c-8119-e148258f7562",
+        "chatSessionId": "sess_2598cc1e-40fd-4356-9f05-ad95e7d395f3",
+        "timestamp": 1796255705885
+      },
+      {
+        "executionId": "e01578f9-7540-492c-8119-e148258f7562",
+        "chatSessionId": "sess_2598cc1e-40fd-4356-9f05-ad95e7d395f3",
+        "timestamp": 1796255768865
+      }
+    ],
+    "4. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "e01578f9-7540-492c-8119-e148258f7562",
+        "chatSessionId": "sess_2598cc1e-40fd-4356-9f05-ad95e7d395f3",
+        "timestamp": 1796255476734
+      },
+      {
+        "executionId": "e01578f9-7540-492c-8119-e148258f7562",
+        "chatSessionId": "sess_2598cc1e-40fd-4356-9f05-ad95e7d395f3",
+        "timestamp": 1796255781908
+      },
+      {
+        "executionId": "e01578f9-7540-492c-8119-e148258f7562",
+        "chatSessionId": "sess_2598cc1e-40fd-4356-9f05-ad95e7d395f3",
+        "timestamp": 1796255800340
+      }
+    ],
+    "5.1 Show the reasoning fields in the manifest display": [
+      {
+        "executionId": "e01578f9-7540-492c-8119-e148258f7562",
+        "chatSessionId": "sess_2598cc1e-40fd-4356-9f05-ad95e7d395f3",
+        "timestamp": 1796255476762
+      },
+      {
+        "executionId": "e01578f9-7540-492c-8119-e148258f7562",
+        "chatSessionId": "sess_2598cc1e-40fd-4356-9f05-ad95e7d395f3",
+        "timestamp": 1796255813422
+      },
+      {
+        "executionId": "e01578f9-7540-492c-8119-e148258f7562",
+        "chatSessionId": "sess_2598cc1e-40fd-4356-9f05-ad95e7d395f3",
+        "timestamp": 1796255839864
+      }
+    ],
+    "5.2 Update `apps/ethics-grader/data/run_config.yaml`": [
+      {
+        "executionId": "e01578f9-7540-492c-8119-e148258f7562",
+        "chatSessionId": "sess_2598cc1e-40fd-4356-9f05-ad95e7d395f3",
+        "timestamp": 1796255476789
+      },
+      {
+        "executionId": "e01578f9-7540-492c-8119-e148258f7562",
+        "chatSessionId": "sess_2598cc1e-40fd-4356-9f05-ad95e7d395f3",
+        "timestamp": 1796255814196
+      },
+      {
+        "executionId": "e01578f9-7540-492c-8119-e148258f7562",
+        "chatSessionId": "sess_2598cc1e-40fd-4356-9f05-ad95e7d395f3",
+        "timestamp": 1796255840637
+      }
+    ],
+    "5.3 Update app tests that read the config": [
+      {
+        "executionId": "e01578f9-7540-492c-8119-e148258f7562",
+        "chatSessionId": "sess_2598cc1e-40fd-4356-9f05-ad95e7d395f3",
+        "timestamp": 1796255476815
+      },
+      {
+        "executionId": "e01578f9-7540-492c-8119-e148258f7562",
+        "chatSessionId": "sess_2598cc1e-40fd-4356-9f05-ad95e7d395f3",
+        "timestamp": 1796255855369
+      },
+      {
+        "executionId": "e01578f9-7540-492c-8119-e148258f7562",
+        "chatSessionId": "sess_2598cc1e-40fd-4356-9f05-ad95e7d395f3",
+        "timestamp": 1796255892911
+      }
+    ],
+    "5.4 Write tests for the app display and live mode": [
+      {
+        "executionId": "e01578f9-7540-492c-8119-e148258f7562",
+        "chatSessionId": "sess_2598cc1e-40fd-4356-9f05-ad95e7d395f3",
+        "timestamp": 1796255476843
+      },
+      {
+        "executionId": "e01578f9-7540-492c-8119-e148258f7562",
+        "chatSessionId": "sess_2598cc1e-40fd-4356-9f05-ad95e7d395f3",
+        "timestamp": 1796255855823
+      },
+      {
+        "executionId": "e01578f9-7540-492c-8119-e148258f7562",
+        "chatSessionId": "sess_2598cc1e-40fd-4356-9f05-ad95e7d395f3",
+        "timestamp": 1796255892128
+      }
+    ],
+    "5.6 Add the decision sentence to `docs/decisions.md`": [
+      {
+        "executionId": "e01578f9-7540-492c-8119-e148258f7562",
+        "chatSessionId": "sess_2598cc1e-40fd-4356-9f05-ad95e7d395f3",
+        "timestamp": 1796255476870
+      },
+      {
+        "executionId": "e01578f9-7540-492c-8119-e148258f7562",
+        "chatSessionId": "sess_2598cc1e-40fd-4356-9f05-ad95e7d395f3",
+        "timestamp": 1796255814697
+      },
+      {
+        "executionId": "e01578f9-7540-492c-8119-e148258f7562",
+        "chatSessionId": "sess_2598cc1e-40fd-4356-9f05-ad95e7d395f3",
+        "timestamp": 1796255841147
+      }
+    ],
+    "6.1 Run `uv run ruff check .`, `uv run ruff format --check .`, `uv run pytest -q` and `uv run lint-imports`": [
+      {
+        "executionId": "e01578f9-7540-492c-8119-e148258f7562",
+        "chatSessionId": "sess_2598cc1e-40fd-4356-9f05-ad95e7d395f3",
+        "timestamp": 1796255476900
+      },
+      {
+        "executionId": "e01578f9-7540-492c-8119-e148258f7562",
+        "chatSessionId": "sess_2598cc1e-40fd-4356-9f05-ad95e7d395f3",
+        "timestamp": 1796255906662
+      },
+      {
+        "executionId": "e01578f9-7540-492c-8119-e148258f7562",
+        "chatSessionId": "sess_2598cc1e-40fd-4356-9f05-ad95e7d395f3",
+        "timestamp": 1796255938213
+      }
+    ],
+    "7.1 Run `uv run python -m eval_skeleton.modules.runs.cli --config apps/ethics-grader/data/run_config.yaml --estimate-only` from the repo root": [
+      {
+        "executionId": "e01578f9-7540-492c-8119-e148258f7562",
+        "chatSessionId": "sess_2598cc1e-40fd-4356-9f05-ad95e7d395f3",
+        "timestamp": 1796255476930
+      },
+      {
+        "executionId": "e01578f9-7540-492c-8119-e148258f7562",
+        "chatSessionId": "sess_2598cc1e-40fd-4356-9f05-ad95e7d395f3",
+        "timestamp": 1796255951995
+      },
+      {
+        "executionId": "e01578f9-7540-492c-8119-e148258f7562",
+        "chatSessionId": "sess_2598cc1e-40fd-4356-9f05-ad95e7d395f3",
+        "timestamp": 1796255964919
+      }
+    ],
+    "1. Add reasoning effort to the generation module": [
+      {
+        "executionId": "e01578f9-7540-492c-8119-e148258f7562",
+        "chatSessionId": "sess_2598cc1e-40fd-4356-9f05-ad95e7d395f3",
+        "timestamp": 1796255579103
+      }
+    ],
+    "3. Thread reasoning effort through the runs module": [
+      {
+        "executionId": "e01578f9-7540-492c-8119-e148258f7562",
+        "chatSessionId": "sess_2598cc1e-40fd-4356-9f05-ad95e7d395f3",
+        "timestamp": 1796255769404
+      }
+    ],
+    "5. Update the ethics-grader app, config, tests and docs": [
+      {
+        "executionId": "e01578f9-7540-492c-8119-e148258f7562",
+        "chatSessionId": "sess_2598cc1e-40fd-4356-9f05-ad95e7d395f3",
+        "timestamp": 1796255892964
+      }
+    ],
+    "6. Run the quality gates": [
+      {
+        "executionId": "e01578f9-7540-492c-8119-e148258f7562",
+        "chatSessionId": "sess_2598cc1e-40fd-4356-9f05-ad95e7d395f3",
+        "timestamp": 1796255938304
+      }
+    ],
+    "7. Estimate the real run and report it": [
+      {
+        "executionId": "e01578f9-7540-492c-8119-e148258f7562",
+        "chatSessionId": "sess_2598cc1e-40fd-4356-9f05-ad95e7d395f3",
+        "timestamp": 1796255965003
+      }
+    ]
+  }
+}
