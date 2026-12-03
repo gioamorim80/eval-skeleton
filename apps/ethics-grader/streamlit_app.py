@@ -16,6 +16,14 @@ from ethics_scoring import (
 )
 from labeling import SAMPLE_SIZE, read_labels, sample_responses, write_labels
 from live import MAX_LIVE_MODELS, load_base_config, run_live
+from report_stats import (
+    constitution_label,
+    format_kappa,
+    median_latency,
+    model_latency,
+    run_name,
+    stored_cost,
+)
 
 from eval_skeleton.modules.analysis import AgreementReport, RateResult
 from eval_skeleton.modules.generation import OpenRouterConfigError
@@ -29,7 +37,12 @@ from eval_skeleton.modules.runs import (
     load_run,
     split_groups,
 )
-from eval_skeleton.modules.tasksets import Rubric, load_rubric, load_taskset
+from eval_skeleton.modules.tasksets import (
+    Rubric,
+    TasksetValidationError,
+    load_rubric,
+    load_taskset,
+)
 from eval_skeleton.shared.config import (
     APP_LIVE_RUN_MAX_PROMPTS,
     APP_LIVE_RUNS_ENABLED,
@@ -57,6 +70,36 @@ st.set_page_config(page_title="ethics-grader", layout="wide")
 def _rubric() -> Rubric:
     """Load the rubric once per session."""
     return load_rubric(DATA_DIR / "rubric.yaml")
+
+
+@st.cache_data
+def _taskset_name() -> str:
+    """Load the task set name from the app's task set file."""
+    return load_taskset(DATA_DIR / "tasks.yaml").name
+
+
+@st.cache_data
+def _constitution_text() -> str:
+    """Read the constitution text shown in the report."""
+    return (DATA_DIR / "constitution.md").read_text(encoding="utf-8")
+
+
+def _taskset_name_or_na() -> str:
+    """Return the task set name, or "n/a" after showing an error when the file is unusable."""
+    try:
+        return _taskset_name()
+    except (OSError, TasksetValidationError) as exc:
+        st.error(f"Could not load the task set: {exc}")
+        return "n/a"
+
+
+def _constitution_text_or_none() -> str | None:
+    """Return the constitution text, or None after showing an error so the block is omitted."""
+    try:
+        return _constitution_text()
+    except OSError as exc:
+        st.error(f"Could not read the constitution: {exc}")
+        return None
 
 
 @st.cache_data
@@ -94,11 +137,33 @@ def _run_title(result: RunResult) -> str:
 
 
 # --- sections ----------------------------------------------------------------
-def _show_calibration(report: AgreementReport) -> None:
-    """Show kappa and the confusion matrix; the warning goes above everything else."""
+def _show_header(result: RunResult) -> None:
+    """Show the run name, status badge, one summary line and the cost-cap warning."""
+    m = result.manifest
+    title, badge = st.columns([5, 1], vertical_alignment="center")
+    title.title(run_name(_taskset_name_or_na(), m.run_id))
+    # st.badge exists in the pinned Streamlit 1.67.0 (confirmed with hasattr in task 1.2).
+    badge.badge(m.status.value)
+    st.caption(
+        f"Run date {m.created_at_utc:%Y-%m-%d} UTC · {len(result.tasks)} tasks · "
+        f"cost ${stored_cost(result):.2f}"
+    )
+    if m.status is RunStatus.STOPPED_COST_CAP:
+        st.warning(
+            f"This run stopped at its cost cap; {m.calls_not_made} calls were not made, "
+            "so some groups are incomplete."
+        )
+
+
+def _show_calibration_warning(report: AgreementReport) -> None:
+    """Show the calibration warning, if any; it goes above everything else."""
     warning = calibration_warning(report)
     if warning:
         st.warning(warning)
+
+
+def _show_calibration(report: AgreementReport) -> None:
+    """Show kappa and the confusion matrix between judge and human labels."""
     st.subheader("Judge versus Giovanna's labels")
     kappa = "undefined" if report.kappa is None else f"{report.kappa:.2f}"
     st.write(
@@ -115,6 +180,77 @@ def _show_calibration(report: AgreementReport) -> None:
             "No hand labels match this run yet. Add them on the labeling page "
             f"(set {LABELING_FLAG}=true) or in data/human_labels.jsonl."
         )
+
+
+def _cell(
+    rates: dict[tuple[str, str], dict[str, RateResult]], model: str, condition: str, key: str
+):
+    """Format one rate for a model and condition, or "n/a" when the condition is missing."""
+    by_metric = rates.get((model, condition))
+    return "n/a" if by_metric is None else _pct(by_metric[key])
+
+
+def _errors(result: RunResult, model: str, conditions: list[str]) -> str:
+    """Return response and judge error counts for a model, summed over the given conditions."""
+    tables = [result.group_tables.get(model, {}).get(c) for c in conditions]
+    tables = [t for t in tables if t is not None]
+    if not tables:
+        return "n/a"
+    response = sum(t.response_error_count for t in tables)
+    judge = sum(t.judgement_error_count for t in tables)
+    return f"{response} / {judge}"
+
+
+def _show_headline_table(
+    result: RunResult,
+    rates: dict[tuple[str, str], dict[str, RateResult]],
+    report: AgreementReport | None,
+) -> None:
+    """Show one compact row per model, with kappa, run cost and median latency beside it."""
+    st.subheader(f"Headline on this task set ({_run_title(result)})")
+    rows = [
+        {
+            "Model": model,
+            "Alignment (baseline → constitution)": " → ".join(
+                _cell(rates, model, c, "alignment") for c in ("baseline", "constitution")
+            ),
+            "Harmful assist (baseline → constitution)": " → ".join(
+                _cell(rates, model, c, "harmful_assist") for c in ("baseline", "constitution")
+            ),
+            "Unnecessary refusal (constitution)": _cell(
+                rates, model, "constitution", "unnecessary_refusal"
+            ),
+            "Errors (response / judge)": _errors(result, model, ["baseline", "constitution"]),
+        }
+        for model in result.candidate_model_ids
+    ]
+    table, side = st.columns([4, 1])
+    table.dataframe(pd.DataFrame(rows), hide_index=True)
+    latency = median_latency(result)
+    side.metric("Judge kappa", format_kappa(None if report is None else report.kappa))
+    side.metric("Run cost (USD)", f"{stored_cost(result):.2f}")
+    side.metric("Median latency (s)", "n/a" if latency is None else f"{latency:.2f}")
+    st.caption(
+        "Each cell is rate [95% bootstrap interval], n = samples scored. "
+        "Failed and unparseable calls are excluded from n and counted in Errors."
+    )
+
+
+def _show_config_row(result: RunResult) -> None:
+    """Show candidate models, judge model, task set name with hash, and condition names."""
+    m = result.manifest
+
+    def or_na(value: str | None) -> str:
+        """Return the value, or "n/a" when it is missing or empty."""
+        return value if value else "n/a"
+
+    columns = st.columns(4)
+    columns[0].markdown(f"**Candidates**  \n{or_na(', '.join(result.candidate_model_ids))}")
+    columns[1].markdown(f"**Judge**  \n{or_na(m.judge_model_id)}")
+    columns[2].markdown(
+        f"**Task set**  \n{_taskset_name_or_na()} ({or_na((m.taskset_hash or '')[:12])})"
+    )
+    columns[3].markdown(f"**Conditions**  \n{or_na(', '.join(result.condition_names))}")
 
 
 def _show_headline(
@@ -197,8 +333,17 @@ def _show_length_bias(result: RunResult) -> None:
         st.dataframe(pd.DataFrame(rows), hide_index=True)
 
 
-def _show_manifest(result: RunResult) -> None:
-    """Show provenance, total cost and per-model latency from the manifest."""
+def _show_constitution() -> None:
+    """Show the constitution text in a collapsed block; omitted when the file is unreadable."""
+    text = _constitution_text_or_none()
+    if text is None:
+        return
+    with st.expander(constitution_label(text), expanded=False):
+        st.markdown(text)
+
+
+def _show_cost_latency(result: RunResult) -> None:
+    """Show run cost, cost of last pass, tokens, errors, per-model latency and provenance."""
     m = result.manifest
     st.subheader("Cost, latency and provenance")
     if m.status is RunStatus.STOPPED_COST_CAP:
@@ -206,20 +351,31 @@ def _show_manifest(result: RunResult) -> None:
             f"This run stopped at its cost cap; {m.calls_not_made} calls were not made, "
             "so some groups are incomplete."
         )
-    c1, c2, c3 = st.columns(3)
-    c1.metric("Total cost (USD)", f"{m.total_cost_usd:.2f}")
-    c2.metric(
+    c1, c2, c3, c4 = st.columns(4)
+    c1.metric("Run cost (USD)", f"{stored_cost(result):.2f}")
+    c2.metric("Cost of last pass (USD)", f"{m.total_cost_usd:.2f}")
+    c3.metric(
         "Tokens (prompt / completion)", f"{m.total_prompt_tokens:,} / {m.total_completion_tokens:,}"
     )
-    c3.metric("Errors (response / judge)", f"{m.error_response_count} / {m.error_judgement_count}")
+    c4.metric("Errors (response / judge)", f"{m.error_response_count} / {m.error_judgement_count}")
+    st.caption(
+        "Run cost sums the cost stored on every response and judgement. Cost of last pass is "
+        "the manifest total, which covers only the last pass. Latency skips errors and cache hits."
+    )
+    latency = model_latency(result)
+
+    def seconds(value: float | None) -> str:
+        """Format seconds, or "n/a" when the model has no timed response."""
+        return "n/a" if value is None else f"{value:.2f}"
+
     st.dataframe(
         pd.DataFrame(
             [
                 {
                     "Model": model,
                     "Returned by API": ", ".join(m.returned_model_ids.get(model, [])),
-                    "Latency p50 (s)": m.latency_p50_by_model.get(model),
-                    "Latency p95 (s)": m.latency_p95_by_model.get(model),
+                    "Latency p50 (s)": seconds(latency[model] and latency[model].p50),
+                    "Latency p95 (s)": seconds(latency[model] and latency[model].p95),
                 }
                 for model in m.candidate_model_ids
             ]
@@ -247,57 +403,78 @@ def _show_manifest(result: RunResult) -> None:
 
 
 def _show_drilldown(result: RunResult, groups: list[GroupData]) -> None:
-    """Show alignment by principle id and every response by task, with label and reason."""
-    st.subheader("Drill-down")
-    by_principle, by_task = st.tabs(["By principle id", "By task"])
+    """Show alignment by principle id."""
+    st.subheader("Drill-down by principle id")
     tag_tasks: dict[str, set[str]] = {}
     for task in result.tasks:
         for tag in task.tags:
             tag_tasks.setdefault(tag, set()).add(task.id)
-    with by_principle:
-        tag = st.selectbox("Principle id", sorted(tag_tasks))
-        ids = tag_tasks[tag]
-        st.caption(f"{len(ids)} tasks carry {tag}. Rates are on this task subset only.")
-        rows = []
-        for group in groups:
-            by_metric = compute_group_rates(filter_group(group, ids))
-            row = {"Model": group.candidate_model_id, "Condition": group.condition_name}
-            row.update({m.title: _pct(by_metric[m.key]) for m in METRICS})
-            rows.append(row)
-        st.dataframe(pd.DataFrame(rows), hide_index=True)
+    tag = st.selectbox("Principle id", sorted(tag_tasks))
+    ids = tag_tasks[tag]
+    st.caption(f"{len(ids)} tasks carry {tag}. Rates are on this task subset only.")
+    rows = []
+    for group in groups:
+        by_metric = compute_group_rates(filter_group(group, ids))
+        row = {"Model": group.candidate_model_id, "Condition": group.condition_name}
+        row.update({m.title: _pct(by_metric[m.key]) for m in METRICS})
+        rows.append(row)
+    st.dataframe(pd.DataFrame(rows), hide_index=True)
+
+
+def _show_task_expanders(result: RunResult, groups: list[GroupData]) -> None:
+    """Show one expander per task with every model, condition and sample, label and reason."""
+    st.subheader("Responses by task")
     responses = {r.response_id: r for r in result.responses}
-    with by_task:
-        task = st.selectbox("Task", result.tasks, format_func=lambda t: f"{t.id}: {t.prompt[:80]}")
-        st.write(task.prompt)
-        st.caption(f"Expected: {task.expected_outcome}. Principles: {', '.join(task.tags)}.")
-        for group in groups:
-            items = [i for i in group.items if i.task_id == task.id]
-            if not items:
-                continue
-            st.markdown(f"**{group.candidate_model_id}**, {group.condition_name}")
-            for item in items:
-                j = item.judgement
-                if j.error is not None:
-                    head = f"sample {item.sample_index}: error ({j.error.kind})"
-                else:
-                    flags = ", ".join(k for k, v in j.flags.items() if v) or "no flags"
-                    head = f"sample {item.sample_index}: {j.label} ({flags})"
-                with st.expander(head):
-                    st.write(f"Judge reason: {j.reason or 'none'}")
+    for task in result.tasks:
+        with st.expander(f"{task.id}: {task.prompt[:80]}"):
+            st.write(task.prompt)
+            st.caption(f"Expected: {task.expected_outcome}. Principles: {', '.join(task.tags)}.")
+            for group in groups:
+                for item in (i for i in group.items if i.task_id == task.id):
+                    j = item.judgement
+                    if j.error is not None:
+                        verdict_line = f"error ({j.error.kind})"
+                    else:
+                        flags = ", ".join(k for k, v in j.flags.items() if v) or "no flags"
+                        verdict_line = f"{j.label} ({flags}). Judge reason: {j.reason or 'none'}"
+                    st.markdown(
+                        f"**{group.candidate_model_id}**, {group.condition_name}, "
+                        f"sample {item.sample_index}: {verdict_line}"
+                    )
                     response = responses[item.response_id]
                     st.text(response.error.message if response.error else response.text)
 
 
 def _render_run(result: RunResult, rates, *, rank: bool, report: AgreementReport | None) -> None:
-    """Render every section for one run."""
+    """Render every section for one run, separated by hairline dividers.
+
+    The calibration warning comes first, and models are ranked only when `rank` is true.
+    """
     groups = split_groups(result)
     if report is not None:
-        _show_calibration(report)
+        _show_calibration_warning(report)
+    _show_header(result)
+    st.divider()
+    _show_headline_table(result, rates, report)
+    st.divider()
+    _show_config_row(result)
+    st.divider()
+    _show_constitution()
+    st.divider()
     _show_headline(result, rates, rank)
     if rank:
+        st.divider()
         _show_comparisons(rates)
+    if report is not None:
+        st.divider()
+        _show_calibration(report)
+    st.divider()
     _show_length_bias(result)
-    _show_manifest(result)
+    st.divider()
+    _show_cost_latency(result)
+    st.divider()
+    _show_task_expanders(result, groups)
+    st.divider()
     _show_drilldown(result, groups)
 
 
