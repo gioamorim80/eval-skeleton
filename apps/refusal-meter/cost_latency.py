@@ -48,7 +48,10 @@ def stored_totals(result: RunResult) -> StoredTotals:
     latencies: dict[str, list[float]] = {}
     for response in result.responses:
         model = model_by_response.get(response.response_id)
-        if model is not None:
+        # An error record's latency is a failure time, not model latency. A cache hit keeps
+        # the original call's latency_s, so it counts. A model left with no usable response
+        # has no entry, and callers read it as None.
+        if model is not None and response.error is None:
             latencies.setdefault(model, []).append(response.latency_s)
 
     return StoredTotals(

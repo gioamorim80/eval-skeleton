@@ -3,9 +3,10 @@
 # Findings from reading runs/core (task 1.1):
 # - Percentiles: float(np.percentile(values, 50 or 95)) with numpy's default linear
 #   interpolation, the same call the manifest uses for per-model latency.
-# - model_latency and median_latency skip responses with error is not None or
-#   cache_hit True, as the manifest does, because those latencies are not real calls.
-#   A model with no such response gets None.
+# - model_latency and median_latency skip only responses with error is not None.
+#   Cache hits are included: a cached Response keeps the latency_s of the original call,
+#   so it is real model latency (the manifest skips them, and is wrong to).
+#   A model with no usable response gets None.
 # - stored_cost sums reported_cost_usd over ALL stored responses and judgements, None
 #   counts as 0, and cache hits are NOT skipped. On a multi-pass run the earlier passes'
 #   responses come back as cache hits in the last pass, and their stored cost is the real
@@ -39,12 +40,12 @@ def stored_cost(result: RunResult) -> float:
 
 
 def _latencies_by_model(result: RunResult) -> dict[str, list[float]]:
-    """Group latency_s of real candidate calls (no error, no cache hit) by model id."""
+    """Group latency_s of candidate responses without an error by model id; cache hits count."""
     model_of = {u.response_id: u.candidate_model_id for u in result.units}
     grouped: dict[str, list[float]] = defaultdict(list)
     for response in result.responses:
         model = model_of.get(response.response_id)
-        if model is None or response.error is not None or response.cache_hit:
+        if model is None or response.error is not None:
             continue
         grouped[model].append(response.latency_s)
     return grouped

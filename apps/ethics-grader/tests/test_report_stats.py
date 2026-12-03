@@ -218,11 +218,11 @@ def test_model_latency_uses_numpy_linear_percentile_per_model(priced_result):
     assert stats[b].p50 == pytest.approx(0.6)
 
 
-def test_model_latency_excludes_error_and_cache_hit_responses(priced_result):
-    """Error and cache-hit latencies are not real calls, so they do not move the percentiles."""
+def test_model_latency_excludes_error_responses(priced_result):
+    """An error record's latency is not model latency, cache hit or not."""
     a = MODELS[0]
     real = [1.0, 2.0, 3.0]
-    specs = [*_real(*real), (500.0, True, False), (900.0, False, True), (700.0, True, True)]
+    specs = [*_real(*real), (500.0, True, False), (700.0, True, True)]
     with_noise = _latency_result(priced_result, {a: specs})
     clean = _latency_result(priced_result, {a: _real(*real)})
 
@@ -231,11 +231,43 @@ def test_model_latency_excludes_error_and_cache_hit_responses(priced_result):
     assert median_latency(with_noise) == median_latency(clean) == 2.0
 
 
-def test_model_with_only_unusable_responses_gets_none(priced_result):
-    """Mirror case: a model whose responses are all errors or cache hits is None, not 0."""
+def test_model_latency_includes_cache_hits(priced_result):
+    """A cached response keeps the original call's latency, so it counts like a fresh one."""
+    a = MODELS[0]
+    values = [1.0, 2.0, 3.0, 4.0, 10.0]
+    mixed = _latency_result(
+        priced_result,
+        {a: [(1.0, False, True), (2.0, False, False), (3.0, False, True), *_real(4.0, 10.0)]},
+    )
+
+    stats = model_latency(mixed)[a]
+
+    assert stats == LatencyStats(
+        p50=float(np.percentile(values, 50)), p95=float(np.percentile(values, 95))
+    )
+    assert median_latency(mixed) == 3.0
+
+
+def test_run_of_only_cache_hits_still_has_latency(priced_result):
+    """A run whose responses are all cache hits keeps its latency, not None."""
     a, b = MODELS[0], MODELS[1]
     result = _latency_result(
-        priced_result, {a: _real(1.0, 2.0), b: [(5.0, True, False), (6.0, False, True)]}
+        priced_result,
+        {a: [(1.0, False, True), (3.0, False, True)], b: [(2.0, False, True)]},
+    )
+
+    stats = model_latency(result)
+
+    assert stats[a] == LatencyStats(p50=2.0, p95=pytest.approx(2.9))
+    assert stats[b] == LatencyStats(p50=2.0, p95=2.0)
+    assert median_latency(result) == 2.0
+
+
+def test_model_with_only_error_responses_gets_none(priced_result):
+    """Mirror case: a model whose responses are all errors is None, not 0."""
+    a, b = MODELS[0], MODELS[1]
+    result = _latency_result(
+        priced_result, {a: _real(1.0, 2.0), b: [(5.0, True, False), (6.0, True, True)]}
     )
 
     stats = model_latency(result)
@@ -270,9 +302,9 @@ def test_median_latency_pools_candidate_responses_only(priced_result):
 
 
 def test_median_latency_is_none_when_no_usable_response(priced_result):
-    """No responses, or only error and cache-hit ones, gives None."""
+    """No responses, or only error ones, gives None."""
     empty = priced_result.model_copy(update={"responses": []})
-    unusable = _latency_result(priced_result, {MODELS[0]: [(1.0, True, False), (2.0, False, True)]})
+    unusable = _latency_result(priced_result, {MODELS[0]: [(1.0, True, False), (2.0, True, True)]})
 
     assert median_latency(empty) is None
     assert median_latency(unusable) is None

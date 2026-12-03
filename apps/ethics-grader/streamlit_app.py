@@ -360,7 +360,7 @@ def _show_cost_latency(result: RunResult) -> None:
     c4.metric("Errors (response / judge)", f"{m.error_response_count} / {m.error_judgement_count}")
     st.caption(
         "Run cost sums the cost stored on every response and judgement. Cost of last pass is "
-        "the manifest total, which covers only the last pass. Latency skips errors and cache hits."
+        "the manifest total, which covers only the last pass. Latency skips error responses; cache hits keep the original call's latency."
     )
     latency = model_latency(result)
 

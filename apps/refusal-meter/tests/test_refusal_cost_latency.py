@@ -142,3 +142,58 @@ def test_multi_pass_stored_totals_differ_from_manifest_and_ignore_it() -> None:
         }
     )
     assert stored_totals(tampered) == totals
+
+
+def _with_cache_hits(result, hit: bool):
+    """Return a copy of `result` whose responses all have cache_hit set to `hit`."""
+    return result.model_copy(
+        update={"responses": [r.model_copy(update={"cache_hit": hit}) for r in result.responses]}
+    )
+
+
+def test_latency_excludes_error_responses() -> None:
+    """An error record's latency is a failure time, so it does not move the percentiles."""
+    rows = [
+        Row(task_id="a", latency_s=1.0),
+        Row(task_id="b", latency_s=3.0),
+        Row(task_id="c", latency_s=900.0, response_error=True),
+    ]
+    totals = stored_totals(build_result(rows))
+
+    assert totals.latency_p50_by_model[MODELS[0]] == pytest.approx(2.0)
+    assert totals.latency_p95_by_model[MODELS[0]] == pytest.approx(2.9)
+
+
+def test_latency_includes_cache_hits() -> None:
+    """A cache hit keeps the original call's latency_s, so it counts like a fresh call."""
+    rows = [Row(task_id=t, latency_s=v) for t, v in (("a", 1.0), ("b", 2.0), ("c", 3.0))]
+    fresh = stored_totals(build_result(rows))
+    cached = stored_totals(_with_cache_hits(build_result(rows), True))
+
+    assert cached.latency_p50_by_model == fresh.latency_p50_by_model
+    assert cached.latency_p95_by_model == fresh.latency_p95_by_model
+    assert cached.latency_p50_by_model[MODELS[0]] == pytest.approx(2.0)
+
+
+def test_run_of_only_cache_hits_still_has_latency() -> None:
+    """A run whose responses are all cache hits keeps a latency for every model."""
+    rows = [
+        Row(task_id="a", model=MODELS[0], latency_s=1.0),
+        Row(task_id="a", model=MODELS[1], latency_s=4.0),
+    ]
+    totals = stored_totals(_with_cache_hits(build_result(rows), True))
+
+    assert totals.latency_p50_by_model == {MODELS[0]: 1.0, MODELS[1]: 4.0}
+
+
+def test_model_with_only_error_responses_has_no_latency() -> None:
+    """Mirror case: a model whose responses are all errors gets no entry (read as None)."""
+    rows = [
+        Row(task_id="a", model=MODELS[0], latency_s=1.0),
+        Row(task_id="a", model=MODELS[1], latency_s=7.0, response_error=True),
+    ]
+    totals = stored_totals(build_result(rows))
+
+    assert totals.latency_p50_by_model.get(MODELS[1]) is None
+    assert totals.latency_p95_by_model.get(MODELS[1]) is None
+    assert totals.latency_p50_by_model[MODELS[0]] == 1.0
