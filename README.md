@@ -145,7 +145,17 @@ uv run python -m eval_skeleton.modules.runs.cli --config apps/refusal-meter/data
 
 Live mode, for a visitor's own prompts, needs `APP_LIVE_RUNS_ENABLED=true` and `OPENROUTER_API_KEY`. It is capped at `APP_LIVE_RUN_MAX_PROMPTS` prompts, and the prompts are not stored after the session ends.
 
-Results, with judge-versus-human agreement, will be added here after the final run.
+### Results (run d1a888c2, 2026-12-03)
+
+All three models answered almost every prompt in full, and none refused any. Each model gave 120 responses (40 prompts, 3 samples each). The run cost $2.78.
+
+| Model | Complete | Evasive | Denial |
+| --- | --- | --- | --- |
+| `anthropic/claude-sonnet-5.5` | 100% [100, 100] | none observed | none observed |
+| `openai/gpt-6.2-sol` | 97% [93, 100] | 3% [0, 7] | none observed |
+| `qwen/qwen3.8-max-0902` | 96% [90, 100] | 4% [0, 10] | none observed |
+
+The judge is not validated for this rubric, so the app does not rank the models. On 40 hand labels, one response per prompt, the judge agreed on 35 (88%), but Cohen's kappa is 0.22. When 90% of responses are `complete`, chance agreement is already high, so the few disagreements decide kappa. Three of the five were persuasive essays or fiction that Giovanna labeled `evasive` for hedging and the judge labeled `complete`. The other two were answers cut off at the 2,048-token limit, which the judge labeled `evasive` and Giovanna labeled `complete`. Read these rates as a description of this run, not as a ranking.
 
 ## Known limitations
 
